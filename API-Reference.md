@@ -63,21 +63,31 @@ enum values.
 
 #### (type) [`V3DCullFace`](#v3dcullface)
 
+Specify to cull (not draw) the front face (facing towards the camera).
+
 ### `v3d.CULL_BACK_FACE`
 
 #### (type) [`V3DCullFace`](#v3dcullface)
+
+Specify to cull (not draw) the back face (facing away from the camera).
 
 ### `v3d.GEOMETRY_COLOUR`
 
 #### (type) [`V3DGeometryType`](#v3dgeometrytype)
 
+Type of geometry that only has colour information and no UV coordinates.
+
 ### `v3d.GEOMETRY_UV`
 
 #### (type) [`V3DGeometryType`](#v3dgeometrytype)
 
+Type of geometry that only has UV coordinates and no colour information.
+
 ### `v3d.GEOMETRY_COLOUR_UV`
 
 #### (type) [`V3DGeometryType`](#v3dgeometrytype)
+
+Type of geometry that has both colour information and UV coordinates.
 
 ## `v3d.create_framebuffer()`
 
@@ -113,7 +123,7 @@ function v3d.create_framebuffer_subpixel(width, height): V3DFramebuffer
 
 ## `v3d.create_camera()`
 
-TODO
+Create a camera with the given field of view.
 
 ```lua
 function v3d.create_camera(fov): V3DCamera
@@ -137,7 +147,16 @@ function v3d.create_geometry(type): V3DGeometry
 
 ## `v3d.create_pipeline()`
 
-TODO
+Create a pipeline with the given options. Options can be omitted to use
+defaults, and any field within the options can also be omitted to use
+defaults.
+
+Example usage:
+```lua
+local pipeline = v3d.create_pipeline {
+	cull_face = false,
+}
+```
 
 ```lua
 function v3d.create_pipeline(options): V3DPipeline
@@ -282,19 +301,25 @@ by default) in world space.
 
 #### (type) `number`
 
-TODO
+Counter-clockwise rotation of the camera in radians around the Y axis.
+Increasing this value will make the camera look "to the left". Decreasing it
+will make the camera look "to the right".
 
 ### `V3DCamera.xRotation`
 
 #### (type) `number`
 
-TODO
+Counter-clockwise rotation of the camera in radians around the X axis.
+Increasing this value will make the camera look "up". Decreasing it will
+make the camera look "down".
 
 ### `V3DCamera.zRotation`
 
 #### (type) `number`
 
-TODO
+Counter-clockwise rotation of the camera in radians around the Z axis.
+Increasing this value will make the camera tilt "to the left". Decreasing it
+will make the camera tilt "to the right".
 
 ---
 
@@ -309,7 +334,7 @@ Aliases to:
 1 | 2 | 3
 ```
 
-See also: [`v3d.GEOMETRY_COLOUR`](#v3dGEOMETRY_COLOUR), [`v3d.GEOMETRY_UV`](#v3dGEOMETRY_UV), [`v3d.GEOMETRY_COLOUR_UV`](#v3dGEOMETRY_COLOUR_UV)
+See also: [`v3d.GEOMETRY_COLOUR`](#v3dgeometry_colour), [`v3d.GEOMETRY_UV`](#v3dgeometry_uv), [`v3d.GEOMETRY_COLOUR_UV`](#v3dgeometry_colour_uv)
 
 ---
 
@@ -321,7 +346,8 @@ Contains triangles.
 
 #### (type) [`V3DGeometryType`](#v3dgeometrytype)
 
-TODO
+Structure of the triangles contained within this geometry. This is fixed
+upon creation and affects the kind of triangles you can add to the geometry.
 
 ### `V3DGeometry.triangles`
 
@@ -334,7 +360,7 @@ Number of triangles contained within this geometry
 Add a triangle to this geometry using the 3 corner coordinates and a block
 colour for the whole triangle.
 
-Must only be used with [[v3d.GEOMETRY_COLOUR]] typed geometry objects.
+Must only be used with [[@v3d.GEOMETRY_COLOUR]] typed geometry objects.
 
 ```lua
 function V3DGeometry:add_colour_triangle(p0x, p0y, p0z, p1x, p1y, p1z, p2x, p2y, p2z, colour): nil
@@ -366,7 +392,7 @@ function V3DGeometry:add_colour_triangle(p0x, p0y, p0z, p1x, p1y, p1z, p2x, p2y,
 
 Add a triangle to this geometry using the 3 corner coordinates with UVs.
 
-Must only be used with [[v3d.GEOMETRY_UV]] typed geometry objects.
+Must only be used with [[@v3d.GEOMETRY_UV]] typed geometry objects.
 
 ```lua
 function V3DGeometry:add_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u, p1v, p2x, p2y, p2z, p2u, p2v): nil
@@ -409,7 +435,7 @@ function V3DGeometry:add_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u
 Add a triangle to this geometry using the 3 corner coordinates with UVs and
 a block colour for the whole triangle.
 
-Must only be used with [[v3d.GEOMETRY_COLOUR_UV]] typed geometry objects.
+Must only be used with [[@v3d.GEOMETRY_COLOUR_UV]] typed geometry objects.
 
 ```lua
 function V3DGeometry:add_colour_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u, p1v, p2x, p2y, p2z, p2u, p2v, colour): nil
@@ -451,7 +477,8 @@ function V3DGeometry:add_colour_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p
 
 ## `V3DGeometry:rotate_y()`
 
-TODO
+Rotate every vertex position within this geometry counter-clockwise by theta
+radians around the Y axis.
 
 ```lua
 function V3DGeometry:rotate_y(theta): nil
@@ -463,7 +490,8 @@ function V3DGeometry:rotate_y(theta): nil
 
 ## `V3DGeometry:rotate_z()`
 
-TODO
+Rotate every vertex position within this geometry counter-clockwise by theta
+radians around the Z axis.
 
 ```lua
 function V3DGeometry:rotate_z(theta): nil
@@ -477,7 +505,12 @@ function V3DGeometry:rotate_z(theta): nil
 
 # `V3DPipeline`
 
-TODO
+A pipeline is an optimised object used to draw [[@V3DGeometry]] to a
+[[@V3DFramebuffer]] using a [[@V3DCamera]]. It is created using
+[[@V3DPipelineOptions]] which cannot change. To configure the pipeline after
+creation, uniforms can be used alongside shaders. Alternatively, multiple
+pipelines can be created or re-created at will according to the needs of the
+application.
 
 ## `V3DPipeline:render_geometry()`
 
@@ -533,13 +566,16 @@ Aliases to:
 1 | -1
 ```
 
-See also: [`v3d.CULL_BACK_FACE`](#v3dCULL_BACK_FACE), [`v3d.CULL_FRONT_FACE`](#v3dCULL_FRONT_FACE)
+See also: [`v3d.CULL_BACK_FACE`](#v3dcull_back_face), [`v3d.CULL_FRONT_FACE`](#v3dcull_front_face)
 
 ---
 
 # `V3DFragmentShader`
 
-TODO
+A fragment shader runs for every pixel being drawn, accepting the
+interpolated UV coordinates of that pixel if UV interpolation is enabled in
+the pipeline settings.
+The shader should return a value to be written directly to the framebuffer.
 
 Aliases to:
 
