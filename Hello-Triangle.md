@@ -40,7 +40,7 @@ local geometry = v3d.create_geometry(v3d.GEOMETRY_COLOUR)
 Next, we add a triangle to the geometry using the [`add_colour_triangle`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometryadd_colour_triangle) function.
 
 ```lua
-geometry:add_colour_triangle(0, 0.8, -1, -0.9, -0.8, -1, 0.9, -0.8, -1, colours.red)
+geometry:add_colour_triangle(0, 0.8, -2, -0.9, -0.8, -2, 0.9, -0.8, -2, colours.red)
 ```
 
 This is adding a single red triangle to the geometry, making sure to specify the corners of the triangle in counter-clockwise order.
@@ -83,7 +83,7 @@ local geometry = v3d.create_geometry(v3d.GEOMETRY_COLOUR)
 local camera = v3d.create_camera()
 local pipeline = v3d.create_pipeline()
 
-geometry:add_colour_triangle(0, 0.8, -1, -0.9, -0.8, -1, 0.9, -0.8, -1, colours.red)
+geometry:add_colour_triangle(0, 0.8, -2, -0.9, -0.8, -2, 0.9, -0.8, -2, colours.red)
 ```
 
 # Rendering
@@ -142,7 +142,7 @@ local camera = v3d.create_camera()
 local pipeline = v3d.create_pipeline()
 
 -- Add a red triangle
-geometry:add_colour_triangle(0, 0.8, -1, -0.9, -0.8, -1, 0.9, -0.8, -1, colours.red)
+geometry:add_colour_triangle(0, 0.8, -2, -0.9, -0.8, -2, 0.9, -0.8, -2, colours.red)
 
 -- Clear the framebuffer to light blue
 framebuffer:clear(colours.lightBlue)
