@@ -1,41 +1,29 @@
-## `v3d`
+# `v3d`
 
 V3D library instance. Used to create all objects for rendering, and refer to
 enum values.
 
----
+### `CULL_FRONT_FACE`
 
-### `v3d.CULL_FRONT_FACE`
+#### (type) [`V3DCullFace`](#V3DCullFace)
 
-#### (type)  [`V3DCullFace`](#V3DCullFace) 
+### `CULL_BACK_FACE`
 
----
+#### (type) [`V3DCullFace`](#V3DCullFace)
 
-### `v3d.CULL_BACK_FACE`
+### `GEOMETRY_COLOUR`
 
-#### (type)  [`V3DCullFace`](#V3DCullFace) 
+#### (type) [`V3DGeometryType`](#V3DGeometryType)
 
----
+### `GEOMETRY_UV`
 
-### `v3d.GEOMETRY_COLOUR`
+#### (type) [`V3DGeometryType`](#V3DGeometryType)
 
-#### (type)  [`V3DGeometryType`](#V3DGeometryType) 
+### `GEOMETRY_COLOUR_UV`
 
----
+#### (type) [`V3DGeometryType`](#V3DGeometryType)
 
-### `v3d.GEOMETRY_UV`
-
-#### (type)  [`V3DGeometryType`](#V3DGeometryType) 
-
----
-
-### `v3d.GEOMETRY_COLOUR_UV`
-
-#### (type)  [`V3DGeometryType`](#V3DGeometryType) 
-
----
-
-### `v3d.create_framebuffer()`
+## `v3d.create_framebuffer()`
 
 Create an empty framebuffer of exactly `width` x `height` pixels.
 
@@ -46,15 +34,13 @@ Note, for using subpixel rendering (you probably are), use
 function v3d.create_framebuffer(width, height): V3DFramebuffer
 ```
 
-#### (parameter) `width` `: ` `integer`
+#### (parameter) `width` :  `integer`
 
-#### (parameter) `height` `: ` `integer`
+#### (parameter) `height` :  `integer`
 
-#### (returns)  [`V3DFramebuffer`](#V3DFramebuffer) 
+#### (returns) [`V3DFramebuffer`](#V3DFramebuffer)
 
----
-
-### `v3d.create_framebuffer_subpixel()`
+## `v3d.create_framebuffer_subpixel()`
 
 Create an empty framebuffer of exactly `width * 2` x `height * 3` pixels,
 suitable for rendering subpixels.
@@ -63,15 +49,13 @@ suitable for rendering subpixels.
 function v3d.create_framebuffer_subpixel(width, height): V3DFramebuffer
 ```
 
-#### (parameter) `width` `: ` `integer`
+#### (parameter) `width` :  `integer`
 
-#### (parameter) `height` `: ` `integer`
+#### (parameter) `height` :  `integer`
 
-#### (returns)  [`V3DFramebuffer`](#V3DFramebuffer) 
+#### (returns) [`V3DFramebuffer`](#V3DFramebuffer)
 
----
-
-### `v3d.create_camera()`
+## `v3d.create_camera()`
 
 TODO
 
@@ -79,13 +63,11 @@ TODO
 function v3d.create_camera(fov): V3DCamera
 ```
 
-#### (parameter) `fov` `: ` `number | nil`
+#### (parameter) `fov` :  `number` | `nil`
 
-#### (returns)  [`V3DCamera`](#V3DCamera) 
+#### (returns) [`V3DCamera`](#V3DCamera)
 
----
-
-### `v3d.create_geometry()`
+## `v3d.create_geometry()`
 
 Create some empty geometry with no triangles.
 
@@ -93,13 +75,11 @@ Create some empty geometry with no triangles.
 function v3d.create_geometry(type): V3DGeometry
 ```
 
-#### (parameter) `type` `: `  [`V3DGeometryType`](#V3DGeometryType) 
+#### (parameter) `type` :  [`V3DGeometryType`](#V3DGeometryType)
 
-#### (returns)  [`V3DGeometry`](#V3DGeometry) 
+#### (returns) [`V3DGeometry`](#V3DGeometry)
 
----
-
-### `v3d.create_pipeline()`
+## `v3d.create_pipeline()`
 
 TODO
 
@@ -107,19 +87,17 @@ TODO
 function v3d.create_pipeline(options): V3DPipeline
 ```
 
-#### (parameter) `options` `: `  [`V3DPipelineOptions`](#V3DPipelineOptions) ` | nil`
+#### (parameter) `options` :  [`V3DPipelineOptions`](#V3DPipelineOptions) | `nil`
 
-#### (returns)  [`V3DPipeline`](#V3DPipeline) 
+#### (returns) [`V3DPipeline`](#V3DPipeline)
 
 ---
 
-## `V3DFramebuffer`
+# `V3DFramebuffer`
 
 Stores the colour and depth of rendered triangles.
 
----
-
-### `V3DFramebuffer.width`
+### `width`
 
 #### (type) `integer`
 
@@ -127,9 +105,7 @@ Width of the framebuffer in pixels. Note, if you're using subpixel
 rendering, this includes the subpixels, e.g. a 51x19 screen would have a
 width of 102 pixels in its framebuffer.
 
----
-
-### `V3DFramebuffer.height`
+### `height`
 
 #### (type) `integer`
 
@@ -137,25 +113,19 @@ Height of the framebuffer in pixels. Note, if you're using subpixel
 rendering, this includes the subpixels, e.g. a 51x19 screen would have a
 height of 57 pixels in its framebuffer.
 
----
+### `colour`
 
-### `V3DFramebuffer.colour`
-
-#### (type) `any[]`
+#### (type) `integer[]`
 
 Stores the colour value of every pixel that's been drawn.
 
----
-
-### `V3DFramebuffer.depth`
+### `depth`
 
 #### (type) `number[]`
 
 Stores `1/Z` for every pixel drawn (when depth storing is enabled)
 
----
-
-### `V3DFramebuffer:clear()`
+## `V3DFramebuffer:clear()`
 
 Clears the entire framebuffer to the provided colour.
 
@@ -163,15 +133,13 @@ Clears the entire framebuffer to the provided colour.
 function V3DFramebuffer:clear(colour): nil
 ```
 
-#### (parameter) `colour` `: ` `integer | nil`
+#### (parameter) `colour` :  `integer` | `nil`
 
 Colour to set every pixel to. Defaults to 1 (colours.white)
 
 #### (returns) `nil`
 
----
-
-### `V3DFramebuffer:blit_subpixel()`
+## `V3DFramebuffer:blit_subpixel()`
 
 Render the framebuffer to the terminal, drawing a high resolution image
 using subpixel conversion.
@@ -180,23 +148,21 @@ using subpixel conversion.
 function V3DFramebuffer:blit_subpixel(term, dx, dy): nil
 ```
 
-#### (parameter) `term` `: ` `table`
+#### (parameter) `term` :  `table`
 
 CC term API, e.g. 'term', or a window object you want to draw to.
 
-#### (parameter) `dx` `: ` `integer | nil`
+#### (parameter) `dx` :  `integer` | `nil`
 
 Horizontal integer pixel offset when drawing. 0 (default) means no offset.
 
-#### (parameter) `dy` `: ` `integer | nil`
+#### (parameter) `dy` :  `integer` | `nil`
 
 Vertical integer pixel offset when drawing. 0 (default) means no offset.
 
 #### (returns) `nil`
 
----
-
-### `V3DFramebuffer:blit_subpixel_depth()`
+## `V3DFramebuffer:blit_subpixel_depth()`
 
 Similar to `blit_subpixel` but draws the depth instead of colour.
 
@@ -204,19 +170,19 @@ Similar to `blit_subpixel` but draws the depth instead of colour.
 function V3DFramebuffer:blit_subpixel_depth(term, dx, dy, update_palette): nil
 ```
 
-#### (parameter) `term` `: ` `table`
+#### (parameter) `term` :  `table`
 
 CC term API, e.g. 'term', or a window object you want to draw to.
 
-#### (parameter) `dx` `: ` `integer | nil`
+#### (parameter) `dx` :  `integer` | `nil`
 
 Horizontal integer pixel offset when drawing. 0 (default) means no offset.
 
-#### (parameter) `dy` `: ` `integer | nil`
+#### (parameter) `dy` :  `integer` | `nil`
 
 Vertical integer pixel offset when drawing. 0 (default) means no offset.
 
-#### (parameter) `update_palette` `: ` `boolean | nil`
+#### (parameter) `update_palette` :  `boolean` | `nil`
 
 Whether to update the term palette to better show depth. Defaults to true.
 
@@ -224,39 +190,31 @@ Whether to update the term palette to better show depth. Defaults to true.
 
 ---
 
-## `V3DCamera`
+# `V3DCamera`
 
 Contains information for the view transform when rasterizing geometry.
 
----
-
-### `V3DCamera.fov`
+### `fov`
 
 #### (type) `number`
 
 Angle between the centre and the topmost pixel of the screen, in radians.
 
----
-
-### `V3DCamera.x`
+### `x`
 
 #### (type) `number`
 
 Centre X coordinate of the camera, where geometry is drawn relative to.
 A positive value moves the camera to the right in world space.
 
----
-
-### `V3DCamera.y`
+### `y`
 
 #### (type) `number`
 
 Centre Y coordinate of the camera, where geometry is drawn relative to.
 A positive value moves the camera upwards in world space.
 
----
-
-### `V3DCamera.z`
+### `z`
 
 #### (type) `number`
 
@@ -264,9 +222,19 @@ Centre Z coordinate of the camera, where geometry is drawn relative to.
 A positive value moves the camera 'backwards' (away from where it's looking
 by default) in world space.
 
----
+### `yRotation`
 
-### `V3DCamera.yRotation`
+#### (type) `number`
+
+TODO
+
+### `xRotation`
+
+#### (type) `number`
+
+TODO
+
+### `zRotation`
 
 #### (type) `number`
 
@@ -274,23 +242,7 @@ TODO
 
 ---
 
-### `V3DCamera.xRotation`
-
-#### (type) `number`
-
-TODO
-
----
-
-### `V3DCamera.zRotation`
-
-#### (type) `number`
-
-TODO
-
----
-
-## `V3DGeometryType`
+# `V3DGeometryType`
 
 Describes whether geometry contains colour information, UV information, or
 both.
@@ -305,71 +257,143 @@ See also: [`v3d.GEOMETRY_COLOUR`](#v3dGEOMETRY_COLOUR), [`v3d.GEOMETRY_UV`](#v3d
 
 ---
 
-## `V3DGeometry`
+# `V3DGeometry`
 
 Contains triangles.
 
----
+### `type`
 
-### `V3DGeometry.type`
-
-#### (type)  [`V3DGeometryType`](#V3DGeometryType) 
+#### (type) [`V3DGeometryType`](#V3DGeometryType)
 
 TODO
 
----
-
-### `V3DGeometry.triangles`
+### `triangles`
 
 #### (type) `integer`
 
 Number of triangles contained within this geometry
 
----
+## `V3DGeometry:add_colour_triangle()`
 
-### `V3DGeometry:add_triangle()`
+Add a triangle to this geometry using the 3 corner coordinates and a block
+colour for the whole triangle.
 
-TODO
+Must only be used with [[v3d.GEOMETRY_COLOUR]] typed geometry objects.
 
 ```lua
-function V3DGeometry:add_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u, p1v, p2x, p2y, p2z, p2u, p2v, colour)
+function V3DGeometry:add_colour_triangle(p0x, p0y, p0z, p1x, p1y, p1z, p2x, p2y, p2z, colour): nil
 ```
 
-#### (parameter) `p0x` `: ` `number`
+#### (parameter) `p0x` :  `number`
 
-#### (parameter) `p0y` `: ` `number`
+#### (parameter) `p0y` :  `number`
 
-#### (parameter) `p0z` `: ` `number`
+#### (parameter) `p0z` :  `number`
 
-#### (parameter) `p0u` `: ` `number`
+#### (parameter) `p1x` :  `number`
 
-#### (parameter) `p0v` `: ` `number`
+#### (parameter) `p1y` :  `number`
 
-#### (parameter) `p1x` `: ` `number`
+#### (parameter) `p1z` :  `number`
 
-#### (parameter) `p1y` `: ` `number`
+#### (parameter) `p2x` :  `number`
 
-#### (parameter) `p1z` `: ` `number`
+#### (parameter) `p2y` :  `number`
 
-#### (parameter) `p1u` `: ` `number`
+#### (parameter) `p2z` :  `number`
 
-#### (parameter) `p1v` `: ` `number`
+#### (parameter) `colour` :  `integer`
 
-#### (parameter) `p2x` `: ` `number`
+#### (returns) `nil`
 
-#### (parameter) `p2y` `: ` `number`
+## `V3DGeometry:add_uv_triangle()`
 
-#### (parameter) `p2z` `: ` `number`
+Add a triangle to this geometry using the 3 corner coordinates with UVs.
 
-#### (parameter) `p2u` `: ` `number`
+Must only be used with [[v3d.GEOMETRY_UV]] typed geometry objects.
 
-#### (parameter) `p2v` `: ` `number`
+```lua
+function V3DGeometry:add_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u, p1v, p2x, p2y, p2z, p2u, p2v): nil
+```
 
-#### (parameter) `colour` `: ` `integer`
+#### (parameter) `p0x` :  `number`
 
----
+#### (parameter) `p0y` :  `number`
 
-### `V3DGeometry:rotate_y()`
+#### (parameter) `p0z` :  `number`
+
+#### (parameter) `p0u` :  `number`
+
+#### (parameter) `p0v` :  `number`
+
+#### (parameter) `p1x` :  `number`
+
+#### (parameter) `p1y` :  `number`
+
+#### (parameter) `p1z` :  `number`
+
+#### (parameter) `p1u` :  `number`
+
+#### (parameter) `p1v` :  `number`
+
+#### (parameter) `p2x` :  `number`
+
+#### (parameter) `p2y` :  `number`
+
+#### (parameter) `p2z` :  `number`
+
+#### (parameter) `p2u` :  `number`
+
+#### (parameter) `p2v` :  `number`
+
+#### (returns) `nil`
+
+## `V3DGeometry:add_colour_uv_triangle()`
+
+Add a triangle to this geometry using the 3 corner coordinates with UVs and
+a block colour for the whole triangle.
+
+Must only be used with [[v3d.GEOMETRY_COLOUR_UV]] typed geometry objects.
+
+```lua
+function V3DGeometry:add_colour_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u, p1v, p2x, p2y, p2z, p2u, p2v, colour): nil
+```
+
+#### (parameter) `p0x` :  `number`
+
+#### (parameter) `p0y` :  `number`
+
+#### (parameter) `p0z` :  `number`
+
+#### (parameter) `p0u` :  `number`
+
+#### (parameter) `p0v` :  `number`
+
+#### (parameter) `p1x` :  `number`
+
+#### (parameter) `p1y` :  `number`
+
+#### (parameter) `p1z` :  `number`
+
+#### (parameter) `p1u` :  `number`
+
+#### (parameter) `p1v` :  `number`
+
+#### (parameter) `p2x` :  `number`
+
+#### (parameter) `p2y` :  `number`
+
+#### (parameter) `p2z` :  `number`
+
+#### (parameter) `p2u` :  `number`
+
+#### (parameter) `p2v` :  `number`
+
+#### (parameter) `colour` :  `integer`
+
+#### (returns) `nil`
+
+## `V3DGeometry:rotate_y()`
 
 TODO
 
@@ -377,13 +401,11 @@ TODO
 function V3DGeometry:rotate_y(theta): nil
 ```
 
-#### (parameter) `theta` `: ` `number`
+#### (parameter) `theta` :  `number`
 
 #### (returns) `nil`
 
----
-
-### `V3DGeometry:rotate_z()`
+## `V3DGeometry:rotate_z()`
 
 TODO
 
@@ -391,19 +413,17 @@ TODO
 function V3DGeometry:rotate_z(theta): nil
 ```
 
-#### (parameter) `theta` `: ` `number`
+#### (parameter) `theta` :  `number`
 
 #### (returns) `nil`
 
 ---
 
-## `V3DPipeline`
+# `V3DPipeline`
 
 TODO
 
----
-
-### `V3DPipeline:render_geometry()`
+## `V3DPipeline:render_geometry()`
 
 TODO
 
@@ -411,17 +431,15 @@ TODO
 function V3DPipeline:render_geometry(geometry, fb, camera): nil
 ```
 
-#### (parameter) `geometry` `: `  [`V3DGeometry`](#V3DGeometry) 
+#### (parameter) `geometry` :  [`V3DGeometry`](#V3DGeometry)
 
-#### (parameter) `fb` `: `  [`V3DFramebuffer`](#V3DFramebuffer) 
+#### (parameter) `fb` :  [`V3DFramebuffer`](#V3DFramebuffer)
 
-#### (parameter) `camera` `: `  [`V3DCamera`](#V3DCamera) 
+#### (parameter) `camera` :  [`V3DCamera`](#V3DCamera)
 
 #### (returns) `nil`
 
----
-
-### `V3DPipeline:set_uniform()`
+## `V3DPipeline:set_uniform()`
 
 TODO
 
@@ -429,15 +447,13 @@ TODO
 function V3DPipeline:set_uniform(name, value): nil
 ```
 
-#### (parameter) `name` `: ` `string`
+#### (parameter) `name` :  `string`
 
-#### (parameter) `value` `: ` `any`
+#### (parameter) `value` :  `any`
 
 #### (returns) `nil`
 
----
-
-### `V3DPipeline:get_uniform()`
+## `V3DPipeline:get_uniform()`
 
 TODO
 
@@ -445,13 +461,13 @@ TODO
 function V3DPipeline:get_uniform(name): unknown
 ```
 
-#### (parameter) `name` `: ` `string`
+#### (parameter) `name` :  `string`
 
 #### (returns) `unknown`
 
 ---
 
-## `V3DCullFace`
+# `V3DCullFace`
 
 Specifies which face to cull, either the front or back face.
 
@@ -465,7 +481,7 @@ See also: [`v3d.CULL_BACK_FACE`](#v3dCULL_BACK_FACE), [`v3d.CULL_FRONT_FACE`](#v
 
 ---
 
-## `V3DFragmentShader`
+# `V3DFragmentShader`
 
 TODO
 
@@ -479,48 +495,35 @@ See also:
 
 ---
 
-## `V3DPipelineOptions`
+# `V3DPipelineOptions`
 
 TODO
 
----
+### `cull_face`
 
-### `V3DPipelineOptions.cull_face`
+#### (type) [`V3DCullFace`](#V3DCullFace) | `false` | `nil`
 
-#### (type)  [`V3DCullFace`](#V3DCullFace) ` | false | nil`
+### `depth_store`
 
----
+#### (type) `boolean` | `nil`
 
-### `V3DPipelineOptions.depth_store`
+### `depth_test`
 
-#### (type) `boolean | nil`
+#### (type) `boolean` | `nil`
 
----
+### `fragment_shader`
 
-### `V3DPipelineOptions.depth_test`
+#### (type) [`V3DFragmentShader`](#V3DFragmentShader) | `nil`
 
-#### (type) `boolean | nil`
+### `interpolate_uvs`
 
----
+#### (type) `boolean` | `nil`
 
-### `V3DPipelineOptions.fragment_shader`
+### `pixel_aspect_ratio`
 
-#### (type)  [`V3DFragmentShader`](#V3DFragmentShader) ` | nil`
+#### (type) `number` | `nil`
 
----
+### `vertex_shader`
 
-### `V3DPipelineOptions.interpolate_uvs`
+#### (type) `function` `TODO(type)`
 
-#### (type) `boolean | nil`
-
----
-
-### `V3DPipelineOptions.pixel_aspect_ratio`
-
-#### (type) `number | nil`
-
----
-
-### `V3DPipelineOptions.vertex_shader`
-
-#### (type) `function TODO(type)`
