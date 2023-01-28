@@ -11,6 +11,7 @@
   * [`v3d.create_framebuffer_subpixel()`](#v3dcreate_framebuffer_subpixel)
   * [`v3d.create_camera()`](#v3dcreate_camera)
   * [`v3d.create_geometry()`](#v3dcreate_geometry)
+  * [`v3d.create_debug_cube()`](#v3dcreate_debug_cube)
   * [`v3d.create_pipeline()`](#v3dcreate_pipeline)
 * [`V3DFramebuffer`](#v3dframebuffer)
   * [`V3DFramebuffer.width`](#v3dframebufferwidth)
@@ -124,7 +125,8 @@ function v3d.create_framebuffer_subpixel(width, height): V3DFramebuffer
 
 ## `v3d.create_camera()`
 
-Create a [`V3DCamera`](#v3dcamera) with the given field of view.
+Create a [`V3DCamera`](#v3dcamera) with the given field of view. FOV defaults to 30
+degrees.
 
 ```lua
 function v3d.create_camera(fov): V3DCamera
@@ -143,6 +145,24 @@ function v3d.create_geometry(type): V3DGeometry
 ```
 
 #### (parameter) `type` :  [`V3DGeometryType`](#v3dgeometrytype)
+
+#### (returns) [`V3DGeometry`](#v3dgeometry)
+
+## `v3d.create_debug_cube()`
+
+Create a [`V3DGeometry`](#v3dgeometry) cube containing coloured triangles with UVs.
+
+```lua
+function v3d.create_debug_cube(cx, cy, cz, size): V3DGeometry
+```
+
+#### (parameter) `cx` :  `number` | `nil`
+
+#### (parameter) `cy` :  `number` | `nil`
+
+#### (parameter) `cz` :  `number` | `nil`
+
+#### (parameter) `size` :  `number` | `nil`
 
 #### (returns) [`V3DGeometry`](#v3dgeometry)
 
