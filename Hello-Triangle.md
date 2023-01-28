@@ -124,7 +124,7 @@ Note how we're calling `blit_subpixel` - this is because we created the framebuf
 
 # Conclusion
 
-To summarise what we've got so far, we've
+To summarise everything from this guide, we've...
 * created the framebuffer, geometry, camera, and pipeline
 * added a red triangle to the geometry
 * cleared the framebuffer to light blue
