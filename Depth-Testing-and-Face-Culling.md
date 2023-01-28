@@ -138,4 +138,6 @@ We've also learnt how to visualise the depth buffer by using `blit_subpixel_dept
 
 Finally, we've learnt how to change pipeline settings by passing a table to `create_pipeline`.
 
+You can see the code for this guide in the [examples/ folder](https://github.com/exerro/v3d/blob/main/examples/depth_testing_and_face_culling.lua)
+
 # [Next steps: Fragment Shaders](https://github.com/exerro/v3d/wiki/Fragment-Shaders)
