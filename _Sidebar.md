@@ -1,5 +1,5 @@
-## [[Guides]]
+### [[Guides]]
 
-### [[Hello Triangle]]
+#### [[Hello Triangle]]
 
-## [[API Reference]]
+### [[API Reference]]
