@@ -19,7 +19,7 @@ Using a language server or IDE plugin like [Sumneko's VSCode extension](https://
 
 The first object we'll create is the "framebuffer". Framebuffers in V3D store colour and depth information for your screen. Whenever you draw a triangle, you draw it to a framebuffer, rather than directly to the screen. You can then draw the framebuffer to the screen later.
 
-To create a framebuffer, we'll use the `create_framebuffer_subpixel` function.
+To create a framebuffer, we'll use the [`create_framebuffer_subpixel`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_framebuffer_subpixel) function.
 
 ```lua
 local framebuffer = v3d.create_framebuffer_subpixel(term.getSize())
@@ -31,11 +31,13 @@ This will create a full-screen framebuffer that's ready for "subpixel rendering"
 
 The next object we'll create is some geometry. This is V3D's primitive type that contains triangles to draw. First, we create the geometry, giving it a geometry type. We'll cover that later.
 
+To create the geometry, we'll use the [`create_geometry`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry) function.
+
 ```lua
 local geometry = v3d.create_geometry(v3d.GEOMETRY_COLOUR)
 ```
 
-Next, we add a triangle to the geometry.
+Next, we add a triangle to the geometry using the [`add_colour_triangle`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometryadd_colour_triangle) function.
 
 ```lua
 geometry:add_colour_triangle(0, 0.8, -1, -0.9, -0.8, -1, 0.9, -0.8, -1, colours.red)
@@ -47,7 +49,7 @@ This is adding a single red triangle to the geometry, making sure to specify the
 
 We have a target to draw to, and we have the object to draw, but we also need to know where in the world to draw it from. It would be unfortunate not to be able to move around and look around in the world.
 
-To provide this information, V3D uses a "camera" object. We can create one like this
+To provide this information, V3D uses a "camera" object. To create a camera, we'll use the [`create_camera`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_camera) function.
 
 ```lua
 local camera = v3d.create_camera()
@@ -59,7 +61,7 @@ We're not going to change any camera settings right now, so it'll be at the orig
 
 The final object to create is a "pipeline", which is the least intuitive of them all. A pipeline is an object which lets you actually draw triangles to a framebuffer. It's given some settings upon creation which control how it draws those triangles, including which features you want to use, and what kinds of geometry it's compatible with.
 
-The pipeline we'll use here doesn't do anything fancy, so we can create a default pipeline.
+The pipeline we'll use here doesn't do anything fancy, so we can create a default pipeline using the [`create_pipeline`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_pipeline) function.
 
 ```lua
 local pipeline = v3d.create_pipeline()
