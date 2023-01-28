@@ -129,4 +129,4 @@ You can see the code for this guide in the [examples/ folder](https://github.com
 
 Instead of having the camera rotate and move by itself, try using your keyboard to control the camera. For example, when the left arrow is pressed, add a small value to the camera's Y rotation.
 
-# [Next steps: Depth Testing](https://github.com/exerro/v3d/wiki/Depth-Testing)
+# [Next steps: Depth Testing and Face Culling](https://github.com/exerro/v3d/wiki/Depth-Testing-and-Face-Culling)
