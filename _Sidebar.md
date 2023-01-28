@@ -6,4 +6,6 @@
 
 [[Cubes and Perspectives]]
 
+[[Depth Testing]]
+
 ### [[API Reference]]
