@@ -4,4 +4,6 @@
 
 [[Hello Triangle]]
 
+[[Cubes and Perspectives]]
+
 ### [[API Reference]]
