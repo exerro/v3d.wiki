@@ -6,6 +6,6 @@
 
 [[Cubes and Perspectives]]
 
-[[Depth Testing]]
+[[Depth Testing and Face Culling]]
 
 ### [[API Reference]]
