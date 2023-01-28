@@ -160,4 +160,4 @@ So, what does this look like?
 
 You can see the code for this guide in the [`examples/` folder](https://github.com/exerro/v3d/blob/main/examples/hello_triangle.lua)
 
-# [Next steps: Depth Testing](https://github.com/exerro/v3d/wiki/Depth-Testing)
+# [Next steps: Cubes and Perspectives](https://github.com/exerro/v3d/wiki/Cubes-and-Perspectives)
