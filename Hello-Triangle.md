@@ -71,7 +71,7 @@ There are lots of settings you can provide when creating a pipeline which we'll 
 
 ## Summary
 
-To summarise what we've got so far, there's
+To summarise what we've got so far, there's...
 * a framebuffer to draw pixels to
 * a geometry object containing the triangle we want to draw
 * a camera from whose perspective we'll be drawing
