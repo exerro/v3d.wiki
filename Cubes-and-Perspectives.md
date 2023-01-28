@@ -41,7 +41,7 @@ geometry_list[1] = v3d.create_debug_cube()
 To better illustrate that it's the camera rotating around the cube, rather than the cube rotating, we'll add a second cube further to the left.
 
 ```lua
-geometry_list[1] = v3d.create_debug_cube(-1, 0, 0, 0.5)
+geometry_list[2] = v3d.create_debug_cube(-1, 0, 0, 0.5)
 ```
 
 ## Let's show it
