@@ -158,11 +158,19 @@ function v3d.create_debug_cube(cx, cy, cz, size): V3DGeometry
 
 #### (parameter) `cx` :  `number` | `nil`
 
+Centre X coordinate of the cube.
+
 #### (parameter) `cy` :  `number` | `nil`
+
+Centre Y coordinate of the cube.
 
 #### (parameter) `cz` :  `number` | `nil`
 
+Centre Z coordinate of the cube.
+
 #### (parameter) `size` :  `number` | `nil`
+
+Distance between opposide faces of the cube.
 
 #### (returns) [`V3DGeometry`](#v3dgeometry)
 
