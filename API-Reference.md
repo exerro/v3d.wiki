@@ -1,27 +1,83 @@
+
+# Index
+
+* [`v3d`](#v3d)
+  * [`v3d.CULL_FRONT_FACE`](#v3dcull_front_face)
+  * [`v3d.CULL_BACK_FACE`](#v3dcull_back_face)
+  * [`v3d.GEOMETRY_COLOUR`](#v3dgeometry_colour)
+  * [`v3d.GEOMETRY_UV`](#v3dgeometry_uv)
+  * [`v3d.GEOMETRY_COLOUR_UV`](#v3dgeometry_colour_uv)
+  * [`v3d.create_framebuffer()`](#v3dcreate_framebuffer)
+  * [`v3d.create_framebuffer_subpixel()`](#v3dcreate_framebuffer_subpixel)
+  * [`v3d.create_camera()`](#v3dcreate_camera)
+  * [`v3d.create_geometry()`](#v3dcreate_geometry)
+  * [`v3d.create_pipeline()`](#v3dcreate_pipeline)
+* [`V3DFramebuffer`](#v3dframebuffer)
+  * [`V3DFramebuffer.width`](#v3dframebufferwidth)
+  * [`V3DFramebuffer.height`](#v3dframebufferheight)
+  * [`V3DFramebuffer.colour`](#v3dframebuffercolour)
+  * [`V3DFramebuffer.depth`](#v3dframebufferdepth)
+  * [`V3DFramebuffer:clear()`](#v3dframebufferclear)
+  * [`V3DFramebuffer:blit_subpixel()`](#v3dframebufferblit_subpixel)
+  * [`V3DFramebuffer:blit_subpixel_depth()`](#v3dframebufferblit_subpixel_depth)
+* [`V3DCamera`](#v3dcamera)
+  * [`V3DCamera.fov`](#v3dcamerafov)
+  * [`V3DCamera.x`](#v3dcamerax)
+  * [`V3DCamera.y`](#v3dcameray)
+  * [`V3DCamera.z`](#v3dcameraz)
+  * [`V3DCamera.yRotation`](#v3dcamerayrotation)
+  * [`V3DCamera.xRotation`](#v3dcameraxrotation)
+  * [`V3DCamera.zRotation`](#v3dcamerazrotation)
+* [`V3DGeometryType`](#v3dgeometrytype)
+* [`V3DGeometry`](#v3dgeometry)
+  * [`V3DGeometry.type`](#v3dgeometrytype)
+  * [`V3DGeometry.triangles`](#v3dgeometrytriangles)
+  * [`V3DGeometry:add_colour_triangle()`](#v3dgeometryadd_colour_triangle)
+  * [`V3DGeometry:add_uv_triangle()`](#v3dgeometryadd_uv_triangle)
+  * [`V3DGeometry:add_colour_uv_triangle()`](#v3dgeometryadd_colour_uv_triangle)
+  * [`V3DGeometry:rotate_y()`](#v3dgeometryrotate_y)
+  * [`V3DGeometry:rotate_z()`](#v3dgeometryrotate_z)
+* [`V3DPipeline`](#v3dpipeline)
+  * [`V3DPipeline:render_geometry()`](#v3dpipelinerender_geometry)
+  * [`V3DPipeline:set_uniform()`](#v3dpipelineset_uniform)
+  * [`V3DPipeline:get_uniform()`](#v3dpipelineget_uniform)
+* [`V3DCullFace`](#v3dcullface)
+* [`V3DFragmentShader`](#v3dfragmentshader)
+* [`V3DPipelineOptions`](#v3dpipelineoptions)
+  * [`V3DPipelineOptions.cull_face`](#v3dpipelineoptionscull_face)
+  * [`V3DPipelineOptions.depth_store`](#v3dpipelineoptionsdepth_store)
+  * [`V3DPipelineOptions.depth_test`](#v3dpipelineoptionsdepth_test)
+  * [`V3DPipelineOptions.fragment_shader`](#v3dpipelineoptionsfragment_shader)
+  * [`V3DPipelineOptions.interpolate_uvs`](#v3dpipelineoptionsinterpolate_uvs)
+  * [`V3DPipelineOptions.pixel_aspect_ratio`](#v3dpipelineoptionspixel_aspect_ratio)
+  * [`V3DPipelineOptions.vertex_shader`](#v3dpipelineoptionsvertex_shader)
+
+---
+
 # `v3d`
 
 V3D library instance. Used to create all objects for rendering, and refer to
 enum values.
 
-### `CULL_FRONT_FACE`
+### `v3d.CULL_FRONT_FACE`
 
-#### (type) [`V3DCullFace`](#V3DCullFace)
+#### (type) [`V3DCullFace`](#v3dcullface)
 
-### `CULL_BACK_FACE`
+### `v3d.CULL_BACK_FACE`
 
-#### (type) [`V3DCullFace`](#V3DCullFace)
+#### (type) [`V3DCullFace`](#v3dcullface)
 
-### `GEOMETRY_COLOUR`
+### `v3d.GEOMETRY_COLOUR`
 
-#### (type) [`V3DGeometryType`](#V3DGeometryType)
+#### (type) [`V3DGeometryType`](#v3dgeometrytype)
 
-### `GEOMETRY_UV`
+### `v3d.GEOMETRY_UV`
 
-#### (type) [`V3DGeometryType`](#V3DGeometryType)
+#### (type) [`V3DGeometryType`](#v3dgeometrytype)
 
-### `GEOMETRY_COLOUR_UV`
+### `v3d.GEOMETRY_COLOUR_UV`
 
-#### (type) [`V3DGeometryType`](#V3DGeometryType)
+#### (type) [`V3DGeometryType`](#v3dgeometrytype)
 
 ## `v3d.create_framebuffer()`
 
@@ -38,7 +94,7 @@ function v3d.create_framebuffer(width, height): V3DFramebuffer
 
 #### (parameter) `height` :  `integer`
 
-#### (returns) [`V3DFramebuffer`](#V3DFramebuffer)
+#### (returns) [`V3DFramebuffer`](#v3dframebuffer)
 
 ## `v3d.create_framebuffer_subpixel()`
 
@@ -53,7 +109,7 @@ function v3d.create_framebuffer_subpixel(width, height): V3DFramebuffer
 
 #### (parameter) `height` :  `integer`
 
-#### (returns) [`V3DFramebuffer`](#V3DFramebuffer)
+#### (returns) [`V3DFramebuffer`](#v3dframebuffer)
 
 ## `v3d.create_camera()`
 
@@ -65,7 +121,7 @@ function v3d.create_camera(fov): V3DCamera
 
 #### (parameter) `fov` :  `number` | `nil`
 
-#### (returns) [`V3DCamera`](#V3DCamera)
+#### (returns) [`V3DCamera`](#v3dcamera)
 
 ## `v3d.create_geometry()`
 
@@ -75,9 +131,9 @@ Create some empty geometry with no triangles.
 function v3d.create_geometry(type): V3DGeometry
 ```
 
-#### (parameter) `type` :  [`V3DGeometryType`](#V3DGeometryType)
+#### (parameter) `type` :  [`V3DGeometryType`](#v3dgeometrytype)
 
-#### (returns) [`V3DGeometry`](#V3DGeometry)
+#### (returns) [`V3DGeometry`](#v3dgeometry)
 
 ## `v3d.create_pipeline()`
 
@@ -87,9 +143,9 @@ TODO
 function v3d.create_pipeline(options): V3DPipeline
 ```
 
-#### (parameter) `options` :  [`V3DPipelineOptions`](#V3DPipelineOptions) | `nil`
+#### (parameter) `options` :  [`V3DPipelineOptions`](#v3dpipelineoptions) | `nil`
 
-#### (returns) [`V3DPipeline`](#V3DPipeline)
+#### (returns) [`V3DPipeline`](#v3dpipeline)
 
 ---
 
@@ -97,7 +153,7 @@ function v3d.create_pipeline(options): V3DPipeline
 
 Stores the colour and depth of rendered triangles.
 
-### `width`
+### `V3DFramebuffer.width`
 
 #### (type) `integer`
 
@@ -105,7 +161,7 @@ Width of the framebuffer in pixels. Note, if you're using subpixel
 rendering, this includes the subpixels, e.g. a 51x19 screen would have a
 width of 102 pixels in its framebuffer.
 
-### `height`
+### `V3DFramebuffer.height`
 
 #### (type) `integer`
 
@@ -113,13 +169,13 @@ Height of the framebuffer in pixels. Note, if you're using subpixel
 rendering, this includes the subpixels, e.g. a 51x19 screen would have a
 height of 57 pixels in its framebuffer.
 
-### `colour`
+### `V3DFramebuffer.colour`
 
 #### (type) `integer[]`
 
 Stores the colour value of every pixel that's been drawn.
 
-### `depth`
+### `V3DFramebuffer.depth`
 
 #### (type) `number[]`
 
@@ -194,27 +250,27 @@ Whether to update the term palette to better show depth. Defaults to true.
 
 Contains information for the view transform when rasterizing geometry.
 
-### `fov`
+### `V3DCamera.fov`
 
 #### (type) `number`
 
 Angle between the centre and the topmost pixel of the screen, in radians.
 
-### `x`
+### `V3DCamera.x`
 
 #### (type) `number`
 
 Centre X coordinate of the camera, where geometry is drawn relative to.
 A positive value moves the camera to the right in world space.
 
-### `y`
+### `V3DCamera.y`
 
 #### (type) `number`
 
 Centre Y coordinate of the camera, where geometry is drawn relative to.
 A positive value moves the camera upwards in world space.
 
-### `z`
+### `V3DCamera.z`
 
 #### (type) `number`
 
@@ -222,19 +278,19 @@ Centre Z coordinate of the camera, where geometry is drawn relative to.
 A positive value moves the camera 'backwards' (away from where it's looking
 by default) in world space.
 
-### `yRotation`
+### `V3DCamera.yRotation`
 
 #### (type) `number`
 
 TODO
 
-### `xRotation`
+### `V3DCamera.xRotation`
 
 #### (type) `number`
 
 TODO
 
-### `zRotation`
+### `V3DCamera.zRotation`
 
 #### (type) `number`
 
@@ -261,13 +317,13 @@ See also: [`v3d.GEOMETRY_COLOUR`](#v3dGEOMETRY_COLOUR), [`v3d.GEOMETRY_UV`](#v3d
 
 Contains triangles.
 
-### `type`
+### `V3DGeometry.type`
 
-#### (type) [`V3DGeometryType`](#V3DGeometryType)
+#### (type) [`V3DGeometryType`](#v3dgeometrytype)
 
 TODO
 
-### `triangles`
+### `V3DGeometry.triangles`
 
 #### (type) `integer`
 
@@ -431,11 +487,11 @@ TODO
 function V3DPipeline:render_geometry(geometry, fb, camera): nil
 ```
 
-#### (parameter) `geometry` :  [`V3DGeometry`](#V3DGeometry)
+#### (parameter) `geometry` :  [`V3DGeometry`](#v3dgeometry)
 
-#### (parameter) `fb` :  [`V3DFramebuffer`](#V3DFramebuffer)
+#### (parameter) `fb` :  [`V3DFramebuffer`](#v3dframebuffer)
 
-#### (parameter) `camera` :  [`V3DCamera`](#V3DCamera)
+#### (parameter) `camera` :  [`V3DCamera`](#v3dcamera)
 
 #### (returns) `nil`
 
@@ -497,31 +553,31 @@ fun(uniforms: { [string]: unknown }, u: number, v: number): integer
 
 TODO
 
-### `cull_face`
+### `V3DPipelineOptions.cull_face`
 
-#### (type) [`V3DCullFace`](#V3DCullFace) | `false` | `nil`
+#### (type) [`V3DCullFace`](#v3dcullface) | `false` | `nil`
 
-### `depth_store`
-
-#### (type) `boolean` | `nil`
-
-### `depth_test`
+### `V3DPipelineOptions.depth_store`
 
 #### (type) `boolean` | `nil`
 
-### `fragment_shader`
-
-#### (type) [`V3DFragmentShader`](#V3DFragmentShader) | `nil`
-
-### `interpolate_uvs`
+### `V3DPipelineOptions.depth_test`
 
 #### (type) `boolean` | `nil`
 
-### `pixel_aspect_ratio`
+### `V3DPipelineOptions.fragment_shader`
+
+#### (type) [`V3DFragmentShader`](#v3dfragmentshader) | `nil`
+
+### `V3DPipelineOptions.interpolate_uvs`
+
+#### (type) `boolean` | `nil`
+
+### `V3DPipelineOptions.pixel_aspect_ratio`
 
 #### (type) `number` | `nil`
 
-### `vertex_shader`
+### `V3DPipelineOptions.vertex_shader`
 
 #### (type) `function` `TODO(type)`
 
