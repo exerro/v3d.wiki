@@ -43,6 +43,7 @@
   * [`V3DPipeline:get_uniform()`](#v3dpipelineget_uniform)
 * [`V3DCullFace`](#v3dcullface)
 * [`V3DFragmentShader`](#v3dfragmentshader)
+* [`V3DVertexShader`](#v3dvertexshader)
 * [`V3DPipelineOptions`](#v3dpipelineoptions)
   * [`V3DPipelineOptions.cull_face`](#v3dpipelineoptionscull_face)
   * [`V3DPipelineOptions.depth_store`](#v3dpipelineoptionsdepth_store)
@@ -91,7 +92,7 @@ Type of geometry that has both colour information and UV coordinates.
 
 ## `v3d.create_framebuffer()`
 
-Create an empty framebuffer of exactly `width` x `height` pixels.
+Create an empty [`V3DFramebuffer`](#v3dframebuffer) of exactly `width` x `height` pixels.
 
 Note, for using subpixel rendering (you probably are), use
 `create_framebuffer_subpixel` instead.
@@ -108,8 +109,8 @@ function v3d.create_framebuffer(width, height): V3DFramebuffer
 
 ## `v3d.create_framebuffer_subpixel()`
 
-Create an empty framebuffer of exactly `width * 2` x `height * 3` pixels,
-suitable for rendering subpixels.
+Create an empty [`V3DFramebuffer`](#v3dframebuffer) of exactly `width * 2` x `height * 3`
+pixels, suitable for rendering subpixels.
 
 ```lua
 function v3d.create_framebuffer_subpixel(width, height): V3DFramebuffer
@@ -123,7 +124,7 @@ function v3d.create_framebuffer_subpixel(width, height): V3DFramebuffer
 
 ## `v3d.create_camera()`
 
-Create a camera with the given field of view.
+Create a [`V3DCamera`](#v3dcamera) with the given field of view.
 
 ```lua
 function v3d.create_camera(fov): V3DCamera
@@ -135,7 +136,7 @@ function v3d.create_camera(fov): V3DCamera
 
 ## `v3d.create_geometry()`
 
-Create some empty geometry with no triangles.
+Create an empty [`V3DGeometry`](#v3dgeometry) with no triangles.
 
 ```lua
 function v3d.create_geometry(type): V3DGeometry
@@ -147,8 +148,8 @@ function v3d.create_geometry(type): V3DGeometry
 
 ## `v3d.create_pipeline()`
 
-Create a pipeline with the given options. Options can be omitted to use
-defaults, and any field within the options can also be omitted to use
+Create a [`V3DPipeline`](#v3dpipeline) with the given options. Options can be omitted to
+use defaults, and any field within the options can also be omitted to use
 defaults.
 
 Example usage:
@@ -360,7 +361,7 @@ Number of triangles contained within this geometry
 Add a triangle to this geometry using the 3 corner coordinates and a block
 colour for the whole triangle.
 
-Must only be used with [[@v3d.GEOMETRY_COLOUR]] typed geometry objects.
+Must only be used with [`v3d.GEOMETRY_COLOUR`](#v3dgeometry_colour) typed geometry objects.
 
 ```lua
 function V3DGeometry:add_colour_triangle(p0x, p0y, p0z, p1x, p1y, p1z, p2x, p2y, p2z, colour): nil
@@ -392,7 +393,7 @@ function V3DGeometry:add_colour_triangle(p0x, p0y, p0z, p1x, p1y, p1z, p2x, p2y,
 
 Add a triangle to this geometry using the 3 corner coordinates with UVs.
 
-Must only be used with [[@v3d.GEOMETRY_UV]] typed geometry objects.
+Must only be used with [`v3d.GEOMETRY_UV`](#v3dgeometry_uv) typed geometry objects.
 
 ```lua
 function V3DGeometry:add_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u, p1v, p2x, p2y, p2z, p2u, p2v): nil
@@ -435,7 +436,7 @@ function V3DGeometry:add_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u
 Add a triangle to this geometry using the 3 corner coordinates with UVs and
 a block colour for the whole triangle.
 
-Must only be used with [[@v3d.GEOMETRY_COLOUR_UV]] typed geometry objects.
+Must only be used with [`v3d.GEOMETRY_COLOUR_UV`](#v3dgeometry_colour_uv) typed geometry objects.
 
 ```lua
 function V3DGeometry:add_colour_uv_triangle(p0x, p0y, p0z, p0u, p0v, p1x, p1y, p1z, p1u, p1v, p2x, p2y, p2z, p2u, p2v, colour): nil
@@ -505,32 +506,46 @@ function V3DGeometry:rotate_z(theta): nil
 
 # `V3DPipeline`
 
-A pipeline is an optimised object used to draw [[@V3DGeometry]] to a
-[[@V3DFramebuffer]] using a [[@V3DCamera]]. It is created using
-[[@V3DPipelineOptions]] which cannot change. To configure the pipeline after
+A pipeline is an optimised object used to draw [`V3DGeometry`](#v3dgeometry) to a
+[`V3DFramebuffer`](#v3dframebuffer) using a [`V3DCamera`](#v3dcamera). It is created using
+[`V3DPipelineOptions`](#v3dpipelineoptions) which cannot change. To configure the pipeline after
 creation, uniforms can be used alongside shaders. Alternatively, multiple
 pipelines can be created or re-created at will according to the needs of the
 application.
 
 ## `V3DPipeline:render_geometry()`
 
-TODO
+Draw a list of geometry objects to the framebuffer using the camera given.
 
 ```lua
-function V3DPipeline:render_geometry(geometry, fb, camera): nil
+function V3DPipeline:render_geometry(geometries, fb, camera, offset, count): nil
 ```
 
-#### (parameter) `geometry` :  [`V3DGeometry`](#v3dgeometry)
+#### (parameter) `geometries` :  `V3DGeometry[]`
+
+List of geometry to draw.
 
 #### (parameter) `fb` :  [`V3DFramebuffer`](#v3dframebuffer)
 
+Framebuffer to draw to.
+
 #### (parameter) `camera` :  [`V3DCamera`](#v3dcamera)
+
+Camera from whose perspective objects should be drawn.
+
+#### (parameter) `offset` :  `integer` | `nil`
+
+Index of the first geometry in the list to draw. Defaults to 1.
+
+#### (parameter) `count` :  `integer` | `nil`
+
+Number of geometry objects to draw. Defaults to ~'all remaining'.
 
 #### (returns) `nil`
 
 ## `V3DPipeline:set_uniform()`
 
-TODO
+Set a uniform value which can be accessed from shaders.
 
 ```lua
 function V3DPipeline:set_uniform(name, value): nil
@@ -538,19 +553,25 @@ function V3DPipeline:set_uniform(name, value): nil
 
 #### (parameter) `name` :  `string`
 
+Name of the uniform. Shaders can access using `uniforms[name]`
+
 #### (parameter) `value` :  `any`
+
+Any value to pass to the shader.
 
 #### (returns) `nil`
 
 ## `V3DPipeline:get_uniform()`
 
-TODO
+Get a uniform value that's been set with `set_uniform`.
 
 ```lua
 function V3DPipeline:get_uniform(name): unknown
 ```
 
 #### (parameter) `name` :  `string`
+
+Name of the uniform.
 
 #### (returns) `unknown`
 
@@ -576,6 +597,8 @@ A fragment shader runs for every pixel being drawn, accepting the
 interpolated UV coordinates of that pixel if UV interpolation is enabled in
 the pipeline settings.
 The shader should return a value to be written directly to the framebuffer.
+Note: if `nil` is returned, no pixel is written, and the depth value is not
+updated for that pixel.
 
 Aliases to:
 
@@ -585,35 +608,83 @@ fun(uniforms: { [string]: unknown }, u: number, v: number): integer
 
 ---
 
+# `V3DVertexShader`
+
+TODO: Currently unused.
+
+Aliases to:
+
+```
+function
+```
+
+---
+
 # `V3DPipelineOptions`
 
-TODO
+Pipeline options describe the settings used to create a pipeline. Every
+field is optional and has a sensible default. Not using or disabling
+features may lead to a performance gain, for example disabling depth testing
+or not using shaders.
 
 ### `V3DPipelineOptions.cull_face`
 
 #### (type) [`V3DCullFace`](#v3dcullface) | `false` | `nil`
 
+Specify a face to cull (not draw), or false to disable face culling.
+Defaults to [`v3d.CULL_BACK_FACE`](#v3dcull_back_face). This is a technique to improve
+performance and should only be changed from the default when doing something
+weird. For example, to not draw faces facing towards the camera, use
+`cull_face = v3d.CULL_FRONT_FACE`.
+
 ### `V3DPipelineOptions.depth_store`
 
 #### (type) `boolean` | `nil`
+
+Whether to write the depth of drawn pixels to the depth buffer. Defaults to
+true.
+Slight performance gain if both this and `depth_test` are disabled.
+Defaults to `true`.
 
 ### `V3DPipelineOptions.depth_test`
 
 #### (type) `boolean` | `nil`
 
+Whether to test the depth of candidate pixels, and only draw ones that are
+closer to the camera than what's been drawn already.
+Slight performance gain if both this and `depth_store` are disabled.
+Defaults to `true`.
+
 ### `V3DPipelineOptions.fragment_shader`
 
 #### (type) [`V3DFragmentShader`](#v3dfragmentshader) | `nil`
+
+Function to run for every pixel being drawn that determines the colour of
+the pixel.
+Note: for the UV values passed to the fragment shader to be correct, you
+need to enable UV interpolation using the `interpolate_uvs` setting.
+Slight performance loss when using fragment shaders.
 
 ### `V3DPipelineOptions.interpolate_uvs`
 
 #### (type) `boolean` | `nil`
 
+Whether to interpolate UV values across polygons being drawn. Only useful
+when using fragment shaders, and has a slight performance loss when used.
+Defaults to `false`.
+
 ### `V3DPipelineOptions.pixel_aspect_ratio`
 
 #### (type) `number` | `nil`
 
+Aspect ratio of the pixels being drawn. For square pixels, this should be 1.
+For non-square pixels, like the ComputerCraft non-subpixel characters, this
+should be their width/height, for example 2/3 for non-subpixel characters.
+Defaults to `1`.
+
 ### `V3DPipelineOptions.vertex_shader`
 
-#### (type) `function` `TODO(type)`
+#### (type) [`V3DVertexShader`](#v3dvertexshader) | `nil`
+
+TODO: Currently unused.
 
