@@ -35,7 +35,7 @@ The next object we'll create is some geometry. This is V3D's primitive type that
 local geometry = v3d.create_geometry(v3d.GEOMETRY_COLOUR)
 ```
 
-Next, we add a to the geometry.
+Next, we add a triangle to the geometry.
 
 ```lua
 geometry:add_colour_triangle(0, 0.8, -1, -0.9, -0.8, -1, 0.9, -0.8, -1, colours.red)
@@ -61,7 +61,7 @@ The final object to create is a "pipeline", which is the least intuitive of them
 
 The pipeline we'll use here doesn't do anything fancy, so we can create a default pipeline.
 
-```
+```lua
 local pipeline = v3d.create_pipeline()
 ```
 
@@ -158,4 +158,4 @@ So, what does this look like?
 
 You can see the code for this guide in the [`examples/` folder](https://github.com/exerro/v3d/blob/main/examples/hello_triangle.lua)
 
-# [Next guide: Depth Testing](https://github.com/exerro/v3d/wiki/Depth-Testing)
+# [Next steps: Depth Testing](https://github.com/exerro/v3d/wiki/Depth-Testing)
