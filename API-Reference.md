@@ -491,8 +491,6 @@ Aliases to:
 fun(uniforms: { [string]: unknown }, u: number, v: number): integer
 ```
 
-See also: 
-
 ---
 
 # `V3DPipelineOptions`
