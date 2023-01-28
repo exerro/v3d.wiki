@@ -93,6 +93,8 @@ local pipeline = v3d.create_pipeline {
 
 As you can see, it's a total mess of triangles. It's very hard to work out where the front and back is.
 
+This is because both the front and the back of the cubes are being drawn, and the order they're drawn in isn't based on their depth, so sometimes the rear face is more visible, and sometimes the front face is.
+
 # Feature not a bug
 
 So, with face culling and depth testing turned off, everything seems to turn into a unintelligible mess. Why would you ever want to do that?
