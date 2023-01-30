@@ -34,7 +34,7 @@ end
 
 Next, we'll add a `fragment_shader` to our pipeline options.
 
-A fragment shader is a function that's called on every single pixel that gets drawn.
+A fragment shader is a function that's called for every single pixel that gets drawn. Whatever colour it returns is used for the colour of the pixel that's drawn, overriding any colours defined by the geometry.
 
 ```lua
 local pipeline = v3d.create_pipeline {
@@ -60,7 +60,7 @@ local pipeline = v3d.create_pipeline {
 }
 ```
 
-There are some built-in uniform values that we don't assign ourselves, but their main purpose is to pass values into the fragment shader. To do this, we set the value using the pipeline.
+While there are some built-in uniform variables that we don't assign ourselves, the main purpose of uniform variables is to let us pass values into the fragment shader. To do this, we set the value using the pipeline.
 
 ```lua
 pipeline:set_uniform('my_custom_colour', colours.purple)
@@ -104,9 +104,9 @@ local pipeline = v3d.create_pipeline {
 
 As you can see, all the pixels of each triangle are coloured the same, but each triangle is coloured differently. However, the corresponding triangle with the same index in the second cube is coloured the same as in the first cube, because the index of that triangle is the same within its cube.
 
-### NOTE
+### `u_face_colour`
 
-> There's more planned features here! Stay tuned...
+This is the original colour of the face that would've been drawn if the fragment shader wasn't assigned. It may be `nil` if using geometry that doesn't contain a colour for each face.
 
 # Discarding pixels
 
@@ -135,6 +135,10 @@ As you can see, only half the triangles are drawn, letting us "see through" the 
 > There's more planned features here! Stay tuned...
 
 # Accessing depth values
+
+> There's more planned features here! Stay tuned...
+
+# Writing depth values
 
 > There's more planned features here! Stay tuned...
 
