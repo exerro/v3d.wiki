@@ -20,7 +20,7 @@
 
 [[Utilising Multiple Pipelines]]
 
-[[Camera effects]]
+[[Camera Effects]]
 
 [[Advanced Usage]]
 
