@@ -20,6 +20,8 @@ We're going to draw a square in the middle of the screen, then use a custom pale
 
 The top left of the quad is all black, meaning U=0 and V=0. For the rest of the pixels, the red component of the colour equals U, so it gets red further to the right of the quad, and the green component equals V, so it gets red further down the quad. At the bottom right, we see yellow, meaning U and V are both 1.
 
+You can see the code for this in the [examples/ folder](https://github.com/exerro/v3d/blob/main/examples/uvs.lua)
+
 ## Cube UVs
 
 The default cube that's created using `create_debug_cube` includes UV values, so we can use that to draw something. Let's put a circle on each face of a cube. We'll modify the fragment shader example code to end up with this:
