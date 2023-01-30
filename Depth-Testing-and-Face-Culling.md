@@ -10,7 +10,7 @@ Like in the last guide, let's start off with some code to draw some rotating cub
 ```lua
 local v3d = require '/v3d'
 
-local framebuffer = v3d.create_framebuffer_subpixel(51, 19)
+local framebuffer = v3d.create_framebuffer_subpixel(term.getSize())
 local camera = v3d.create_camera()
 local pipeline = v3d.create_pipeline {
     -- TODO: we'll edit these later
