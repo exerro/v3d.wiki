@@ -13,6 +13,7 @@
   * [`v3d.create_geometry()`](#v3dcreate_geometry)
   * [`v3d.create_debug_cube()`](#v3dcreate_debug_cube)
   * [`v3d.create_pipeline()`](#v3dcreate_pipeline)
+  * [`v3d.create_texture_sampler()`](#v3dcreate_texture_sampler)
 * [`V3DFramebuffer`](#v3dframebuffer)
   * [`V3DFramebuffer.width`](#v3dframebufferwidth)
   * [`V3DFramebuffer.height`](#v3dframebufferheight)
@@ -43,6 +44,10 @@
   * [`V3DPipeline:set_uniform()`](#v3dpipelineset_uniform)
   * [`V3DPipeline:get_uniform()`](#v3dpipelineget_uniform)
 * [`V3DCullFace`](#v3dcullface)
+* [`V3DUniforms`](#v3duniforms)
+  * [`V3DUniforms.u_instanceID`](#v3duniformsu_instanceid)
+  * [`V3DUniforms.u_faceID`](#v3duniformsu_faceid)
+  * [`V3DUniforms.u_face_colour`](#v3duniformsu_face_colour)
 * [`V3DFragmentShader`](#v3dfragmentshader)
 * [`V3DVertexShader`](#v3dvertexshader)
 * [`V3DPipelineOptions`](#v3dpipelineoptions)
@@ -195,6 +200,28 @@ function v3d.create_pipeline(options): V3DPipeline
 
 #### (returns) [`V3DPipeline`](#v3dpipeline)
 
+## `v3d.create_texture_sampler()`
+
+TODO
+
+```lua
+function v3d.create_texture_sampler(texture_uniform, width_uniform, height_uniform): V3DFragmentShader
+```
+
+#### (parameter) `texture_uniform` :  `string` | `nil`
+
+TODO
+
+#### (parameter) `width_uniform` :  `string` | `nil`
+
+TODO
+
+#### (parameter) `height_uniform` :  `string` | `nil`
+
+TODO
+
+#### (returns) [`V3DFragmentShader`](#v3dfragmentshader)
+
 ---
 
 # `V3DFramebuffer`
@@ -231,7 +258,8 @@ Stores `1/Z` for every pixel drawn (when depth storing is enabled)
 
 ## `V3DFramebuffer:clear()`
 
-Clears the entire framebuffer to the provided colour.
+Clears the entire framebuffer to the provided colour and resets the depth
+values.
 
 ```lua
 function V3DFramebuffer:clear(colour): nil
@@ -619,6 +647,32 @@ See also: [`v3d.CULL_BACK_FACE`](#v3dcull_back_face), [`v3d.CULL_FRONT_FACE`](#v
 
 ---
 
+# `V3DUniforms`
+
+## Extends `{ [string]: unknown }`
+
+Pseudo-class listing the engine-provided uniform values for shaders.
+
+### `V3DUniforms.u_instanceID`
+
+#### (type) `integer`
+
+Index of the geometry object currently being drawn
+
+### `V3DUniforms.u_faceID`
+
+#### (type) `integer`
+
+Index of the triangle within the geometry currently being
+
+### `V3DUniforms.u_face_colour`
+
+#### (type) `integer` | `nil`
+
+Colour of the face being drawn, if provided
+
+---
+
 # `V3DFragmentShader`
 
 A fragment shader runs for every pixel being drawn, accepting the
@@ -628,10 +682,13 @@ The shader should return a value to be written directly to the framebuffer.
 Note: if `nil` is returned, no pixel is written, and the depth value is not
 updated for that pixel.
 
+`uniforms` is a table containing the values for all user-set uniforms, plus
+certain special values listed under [`V3DUniforms`](#v3duniforms).
+
 Aliases to:
 
 ```
-fun(uniforms: { [string]: unknown }, u: number, v: number): integer
+fun(uniforms: V3DUniforms, u: number, v: number): integer | nil
 ```
 
 ---
