@@ -4,7 +4,7 @@ This guide covers using textures to get more detail in your scenes, including ho
 
 First, let's talk about the kinds of situations we'd want textures in, then how they work with V3D.
 
-We're going to see how a Minecraft-like game would work. On my laptop, V3D can render about 10k polygons at 20 fps. We know a cube is 12 polygons by default, but that's for a single colour per face. To get the same 16x16 resolution that minecraft has, we'd need 12*16*16=3072 triangles per cube, which would only let us render 3 cubes at 20 fps. Not the most fun experience...
+We're going to see how a Minecraft-like game would work. On my laptop, V3D can render about 10k polygons at 20 fps. We know a cube is 12 polygons by default, but that's for a single colour per face. To get the same 16x16 resolution that minecraft has, we'd need `12*16*16` = 3072 triangles per cube, which would only let us render 3 cubes at 20 fps. Not the most fun experience...
 
 So, is there a way to get 20 fps, with 16x16 textures, while also supporting lots of cubes?
 
@@ -14,11 +14,11 @@ Unsurprisingly, textures are the way forward. Textures let us give extra detail 
 
 To understand how UV interpolation works, we can visualise the UV values.
 
-We're going to draw a square in the middle of the screen, then use a custom palette and fragment shader to show the UVs. The code for this is in [`examples/`](https://github.com/exerro/v3d/blob/main/examples/uvs.lua)
+We're going to draw a square in the middle of the screen, then use a custom palette and fragment shader to show the UVs. We'll leave a gap in between the triangles, so there'll be a black band between them. The code for this is in [`examples/`](https://github.com/exerro/v3d/blob/main/examples/uvs.lua)
 
 ![Image showing UVs with the top right corner blue and bottom left green](https://user-images.githubusercontent.com/2530315/215606270-9e8d16d8-10d3-4998-8471-d6e00d0209ad.png)
 
-The top left of the quad is all black, meaning U=0 and V=0. For the rest of the pixels, the red component of the colour equals U, so it gets red further to the right of the quad, and the green component equals V, so it gets red further down the quad. At the bottom right, we see yellow, meaning U and V are both 1.
+The top left of the quad is all black, meaning U=0 and V=0. For the rest of the pixels, the red component of the colour equals U, so it gets red further to the right of the quad, and the green component equals V, so it gets green further down the quad. At the bottom right, we see yellow, meaning U and V are both 1.
 
 You can see the code for this in the [examples/ folder](https://github.com/exerro/v3d/blob/main/examples/uvs.lua)
 
@@ -64,9 +64,9 @@ end
 
 First, we pass `interpolate_uvs = true` to the pipeline options. By default, V3D doesn't interpolate UV values to preserve performance. We have to explicitly tell it to interpolate them if we want to use UVs and textures.
 
-Next, we use a fragment shader that uses the UV coordinates to work out if each pixel is within a circle originating at the centre of the face. If it's not, we discard the pixel. Otherwise, we calculate a colour for the face.
+Next, we use a fragment shader that uses the UV coordinates to work out if each pixel is within a circle originating at the centre of the face. The UV coordinates are passed as extra parameters after the uniform variables. If the pixel we're drawing is outside the circle, we discard the pixel. Otherwise, we calculate a colour for the face.
 
-Finally, we've removed the 2nd cube, since it adds nothing here. The result?
+Finally, we've removed the 2nd cube. The result?
 
 ![Video of rotating cube with a circle of each face and transparent corners](https://user-images.githubusercontent.com/2530315/215609217-6b053938-3308-4993-8528-442dd898df3f.gif)
 
@@ -78,7 +78,7 @@ Changing the formula to `if math.sqrt((u - 0.3) ^ 2 + (v - 0.3) ^ 2) % 0.2 < 0.1
 
 ![Video of rotating cube with multiple concentric circles on each face](https://user-images.githubusercontent.com/2530315/215610373-d30fd7c6-580e-4972-8616-e8b68c85a2cc.gif)
 
-As you can see, UVs by themselves are quite powerful in letting us create pretty visuals on faces. We can take that to the next level with textures though.
+As you can see, UVs by themselves are quite powerful in letting us create pretty visuals on faces.
 
 You can see the code for this in the [examples/ folder](https://github.com/exerro/v3d/blob/main/examples/uvs_circle_cube.lua)
 
