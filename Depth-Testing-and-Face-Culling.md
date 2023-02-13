@@ -1,4 +1,6 @@
 
+# *WARNING:* This guide is outdated and no longer applies!
+
 This guide covers the purpose and functionality of depth testing and face culling, and how we can use it in our applications.
 
 The goal is to mess around with pipeline settings to achieve different effects.
