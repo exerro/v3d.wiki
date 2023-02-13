@@ -1,3 +1,6 @@
+
+# *WARNING:* This guide is outdated and no longer applies!
+
 This guide covers using fragment shaders to customise how pixels are drawn.
 
 # Setup
