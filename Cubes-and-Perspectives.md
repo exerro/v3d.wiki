@@ -1,4 +1,6 @@
 
+# *WARNING:* This guide is outdated and no longer applies!
+
 This guide covers using more complex geometry and multiple camera angles.
 
 The goal is to create a multi-coloured cube which we pan around dynamically.
