@@ -1,3 +1,6 @@
+
+# *WARNING:* This guide is outdated and no longer applies!
+
 This guide covers using textures to get more detail in your scenes, including how we rely on "perspective correct UV interpolation".
 
 # Overview
