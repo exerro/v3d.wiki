@@ -11,7 +11,7 @@ To import the library, you just need to require it. Assuming it's at the root of
 local v3d = require '/v3d'
 ```
 
-Using a language server or IDE plugin like [Sumneko's VSCode extension](https://github.com/sumneko/vscode-lua) is strongly recommended. The library uses annotations from that extension to provide type information and inline documentation.
+Using a language server or IDE plugin like [Sumneko's VSCode extension](https://github.com/sumneko/vscode-lua) is strongly recommended. The library uses annotations for that extension to provide type information and inline documentation.
 
 # Object creation
 
@@ -29,61 +29,67 @@ This will create a full-screen framebuffer that's ready for "subpixel rendering"
 
 ## Geometry
 
-The next object we'll create is some geometry. This is V3D's primitive type that contains triangles to draw. First, we create the geometry, giving it a geometry type. We'll cover that later.
+The next object we'll create is some geometry. This is V3D's primitive type that contains triangles to draw. To do this, we need to create a geometry builder, add some data to it, and then build it.
 
-To create the geometry, we'll use the [`create_geometry`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry) function.
-
-```lua
-local geometry = v3d.create_geometry(v3d.GEOMETRY_COLOUR)
-```
-
-Next, we add a triangle to the geometry using the [`add_colour_triangle`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometryadd_colour_triangle) function.
+To create the geometry builder, we'll use the [`create_geometry_builder`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry_builder) function.
 
 ```lua
-geometry:add_colour_triangle(0, 0.8, -2, -0.9, -0.8, -2, 0.9, -0.8, -2, colours.red)
+local geometry = v3d.create_geometry_builder(v3d.DEFAULT_LAYOUT)
+    :set_data('position', { 0, 1, -1, -1.1, -1, -1, 1.1, -1, -1 }) -- triangle vertex position information
+    :set_data('colour', { colours.red })                           -- face colour information
+    :build()
 ```
 
-This is adding a single red triangle to the geometry, making sure to specify the corners of the triangle in counter-clockwise order.
+This adds a single red triangle to the geometry, making sure to specify the corners of the triangle in counter-clockwise order. Once we're done adding data, we use [`build()`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometrybuilderbuild) to get a [`V3DGeometry`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometry) instance which contains our data in an optimised format used for drawing.
 
-## Cameras
+The first parameter to [`create_geometry_builder`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry_builder) is [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefaultlayout). We'll cover layouts in a later guide, but this tells V3D that our geometry should have a position and colour.
 
-We have a target to draw to, and we have the object to draw, but we also need to know where in the world to draw it from. It would be unfortunate not to be able to move around and look around in the world.
+## Transforms
 
-To provide this information, V3D uses a "camera" object. To create a camera, we'll use the [`create_camera`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_camera) function.
+V3D lets us transform our geometry as we draw it, which lets us move around in the world and move objects without changing their underlying geometry. We don't need to use this feature yet because the vertex positions we specified in the previous step will work fine for this guide without being modified. However, we'll still need to provide a transform when we draw the triangle, so we'll make one that does nothing using [`v3d.identity()`](https://github.com/exerro/v3d/wiki/API-Reference#v3didentity).
 
 ```lua
-local camera = v3d.create_camera()
+local transform = v3d.identity()
 ```
-
-We're not going to change any camera settings right now, so it'll be at the origin (0, 0, 0) looking "forward" with a sensible FOV.
 
 ## Pipelines
 
 The final object to create is a "pipeline", which is the least intuitive of them all. A pipeline is an object which lets you actually draw triangles to a framebuffer. It's given some settings upon creation which control how it draws those triangles, including which features you want to use, and what kinds of geometry it's compatible with.
 
-The pipeline we'll use here doesn't do anything fancy, so we can create a default pipeline using the [`create_pipeline`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_pipeline) function.
+The pipeline we'll use here doesn't do anything fancy. We can create a simple pipeline using the [`create_pipeline`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_pipeline) function.
 
 ```lua
-local pipeline = v3d.create_pipeline()
+local pipeline = v3d.create_pipeline {
+    layout = v3d.DEFAULT_LAYOUT,
+    colour_attribute = 'colour',
+}
 ```
 
-There are lots of settings you can provide when creating a pipeline which we'll cover in later guides.
+There are lots of settings you can provide when creating a pipeline which we'll cover in later guides. The ones we've used here are `layout` and `colour_attribute`.
+
+`layout` tells V3D what kinds of geometry the pipeline will be drawing. This needs to match the layout of your geometry. We specified [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefault_layout) when we created the geometry builder in a previous step, so the pipeline also has that layout. If we used a different layout, we'd need to update the one passed to the pipeline too.
+
+`colour_attribute` tells V3D that we want to draw a fixed colour per face, and that it should use the `'colour'` attribute to get that colour. We'll cover what attributes are in a later guide, but note that this name matches the name we used with `set_data` when creating our geometry.
 
 ## Summary
 
 To summarise what we've got so far, there's...
 * a framebuffer to draw pixels to
 * a geometry object containing the triangle we want to draw
-* a camera from whose perspective we'll be drawing
+* a transform which doesn't modify our geometry
 * a pipeline with settings controlling how we'll draw triangles
 
 ```lua
 local framebuffer = v3d.create_framebuffer_subpixel(term.getSize())
-local geometry = v3d.create_geometry(v3d.GEOMETRY_COLOUR)
-local camera = v3d.create_camera()
-local pipeline = v3d.create_pipeline()
-
-geometry:add_colour_triangle(0, 0.8, -2, -0.9, -0.8, -2, 0.9, -0.8, -2, colours.red)
+local geometry = v3d.create_geometry_builder(v3d.DEFAULT_LAYOUT)
+	:set_data('position', { 0, 1, -1, -1.1, -1, -1, 1.1, -1, -1 })
+	:set_data('colour', { colours.red })
+	:build()
+local transform = v3d.identity()
+local pipeline = v3d.create_pipeline {
+	layout = v3d.DEFAULT_LAYOUT,
+	colour_attribute = 'colour',
+}
 ```
 
 # Rendering
@@ -92,7 +98,7 @@ Now we have all the objects set up, it's time to actually draw things.
 
 ## Clearing the framebuffer
 
-Before rendering a frame, it's good practise to clear the framebuffer to get rid of any pixels that have been drawn previously. When doing this, we can give it a colour to clear to. We're going to clear the framebuffer to light blue to illustrate that.
+Before rendering a frame, it's good practice to clear the framebuffer to get rid of any pixels that have been drawn previously. When doing this, we can give it a colour to clear to. We're going to clear the framebuffer to light blue to illustrate that.
 
 ```lua
 framebuffer:clear(colours.lightBlue)
@@ -103,19 +109,15 @@ framebuffer:clear(colours.lightBlue)
 With a clear framebuffer, we're ready to draw our geometry. We use the pipeline to do this.
 
 ```lua
-pipeline:render_geometry({ geometry }, framebuffer, camera)
+pipeline:render_geometry(geometry, framebuffer, transform)
 ```
-
-Now, we've drawn the triangle to the framebuffer.
-
-The reason we wrap `geometry` in a table like this is that the `render_geometry` function accepts a _list_ of geometry to draw, which offers slightly better performance when drawing lots of objects. We're only drawing one object, but we still need to give it a list.
 
 ## Presenting the framebuffer
 
-The framebuffer has been drawn to, but now we need to show that on the screen. We can use `blit_subpixel` to do this.
+Now, we've drawn the triangle to the framebuffer, but we still need to show that on the screen. We can use `blit_subpixel` to do this.
 
 ```lua
-framebuffer:blit_subpixel(term)
+framebuffer:blit_subpixel(term.current())
 ```
 
 This is telling the framebuffer to draw its contents using `term`. You can also pass `window` objects here, if desired.
@@ -125,8 +127,7 @@ Note how we're calling `blit_subpixel` - this is because we created the framebuf
 # Conclusion
 
 To summarise everything from this guide, we've...
-* created the framebuffer, geometry, camera, and pipeline
-* added a red triangle to the geometry
+* created the framebuffer, geometry, transform, and pipeline
 * cleared the framebuffer to light blue
 * drawn the geometry to the framebuffer
 * drawn the framebuffer to the screen
@@ -137,27 +138,28 @@ local v3d = require '/v3d'
 
 -- Create objects using default settings
 local framebuffer = v3d.create_framebuffer_subpixel(term.getSize())
-local geometry = v3d.create_geometry(v3d.GEOMETRY_COLOUR)
-local camera = v3d.create_camera()
-local pipeline = v3d.create_pipeline()
-
--- Add a red triangle
-geometry:add_colour_triangle(0, 0.8, -2, -0.9, -0.8, -2, 0.9, -0.8, -2, colours.red)
+local geometry = v3d.create_geometry_builder(v3d.DEFAULT_LAYOUT)
+	:set_data('position', { 0, 1, -1, -1.1, -1, -1, 1.1, -1, -1 })
+	:set_data('colour', { colours.red })
+	:build()
+local transform = v3d.identity()
+local pipeline = v3d.create_pipeline {
+	layout = v3d.DEFAULT_LAYOUT,
+	colour_attribute = 'colour',
+}
 
 -- Clear the framebuffer to light blue
 framebuffer:clear(colours.lightBlue)
 
 -- Draw the geometry to the framebuffer
-pipeline:render_geometry({ geometry }, framebuffer, camera)
+pipeline:render_geometry(geometry, framebuffer, transform)
 
 -- Draw the framebuffer to the screen
-framebuffer:blit_subpixel(term)
+framebuffer:blit_term_subpixel(term)
 ```
 
 So, what does this look like?
 
-![Red triangle on a light blue background](https://user-images.githubusercontent.com/2530315/215269304-374d5727-1c68-49af-924e-903f9b1bd32f.png)
-
-You can see the code for this guide in the [`examples/` folder](https://github.com/exerro/v3d/blob/main/examples/hello_triangle.lua)
+![Red triangle on a light blue background](https://user-images.githubusercontent.com/2530315/218593503-db54dedf-7e2f-41bf-905a-94d55845f1e3.png)
 
 # [Next steps: Cubes and Perspectives](https://github.com/exerro/v3d/wiki/Cubes-and-Perspectives)
