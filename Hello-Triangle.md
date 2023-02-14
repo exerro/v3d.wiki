@@ -1,9 +1,13 @@
 
 This guide covers using the library to draw a simple triangle.
 
+A simple triangle might not sound like it deserves a whole tutorial, but it's a good introduction to the concepts behind V3D. We'll get into more fun stuff in the next guide! :)
+
 # Import the library
 
 > If you've not downloaded the library yet, check out [[Installation]].
+
+> If you're completely new to 3D graphics, check out [[General 3D rendering]].
 
 To import the library, you just need to require it. Assuming it's at the root of your filesystem, use the following.
 
@@ -40,13 +44,15 @@ local geometry = v3d.create_geometry_builder(v3d.DEFAULT_LAYOUT)
     :build()
 ```
 
-This adds a single red triangle to the geometry, making sure to specify the corners of the triangle in counter-clockwise order. Once we're done adding data, we use [`build()`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometrybuilderbuild) to get a [`V3DGeometry`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometry) instance which contains our data in an optimised format used for drawing.
+The data we pass for the position is `{ x1, y1, z1, x2, y2, z2, x3, y3, z3 }`, which in this case corresponds to a triangle. We specify a single colour for the whole triangle by setting the data for colour. Note, we've made sure to specify the corners of the triangle in counter-clockwise order. By default, V3D won't draw the triangle if it's clockwise.
+
+Once we're done adding data, we use [`build()`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometrybuilderbuild) to get a [`V3DGeometry`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometry) instance which contains our data in an optimised format used for drawing.
 
 The first parameter to [`create_geometry_builder`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry_builder) is [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefaultlayout). We'll cover layouts in a later guide, but this tells V3D that our geometry should have a position and colour.
 
 ## Transforms
 
-V3D lets us transform our geometry as we draw it, which lets us move around in the world and move objects without changing their underlying geometry. We don't need to use this feature yet because the vertex positions we specified in the previous step will work fine for this guide without being modified. However, we'll still need to provide a transform when we draw the triangle, so we'll make one that does nothing using [`v3d.identity()`](https://github.com/exerro/v3d/wiki/API-Reference#v3didentity).
+V3D lets us transform our geometry as we draw it, which lets us move around in the world and move objects without changing their underlying geometry. We could move the triangle round by rotating it, flipping it, making it grow and shrink, etc. However, we don't need to use this feature yet because the positions we specified in the previous step will work fine for this guide. Despite this, we still need to provide a transform when we draw the triangle, so we'll use one that does nothing: [`v3d.identity()`](https://github.com/exerro/v3d/wiki/API-Reference#v3didentity).
 
 ```lua
 local transform = v3d.identity()
@@ -67,16 +73,16 @@ local pipeline = v3d.create_pipeline {
 
 There are lots of settings you can provide when creating a pipeline which we'll cover in later guides. The ones we've used here are `layout` and `colour_attribute`.
 
-`layout` tells V3D what kinds of geometry the pipeline will be drawing. This needs to match the layout of your geometry. We specified [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefault_layout) when we created the geometry builder in a previous step, so the pipeline also has that layout. If we used a different layout, we'd need to update the one passed to the pipeline too.
+`layout` tells V3D what kinds of geometry the pipeline will be drawing. This needs to match the layout of your geometry. We specified [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefault_layout) when we created the geometry builder in a previous step, so the pipeline must have that layout. If changed the layout of our geometry, we'd need to change the pipeline's layout too.
 
-`colour_attribute` tells V3D that we want to draw a fixed colour per face, and that it should use the `'colour'` attribute to get that colour. We'll cover what attributes are in a later guide, but note that this name matches the name we used with `set_data` when creating our geometry.
+`colour_attribute` tells V3D that we want to draw a single colour per face, and that it should use the `'colour'` attribute to get that colour. This matches up with the 'colour' data we set when creating our geometry. We'll cover attributes in more detail in a later guide.
 
 ## Summary
 
 To summarise what we've got so far, there's...
 * a framebuffer to draw pixels to
 * a geometry object containing the triangle we want to draw
-* a transform which doesn't modify our geometry
+* a transform which _doesn't_ modify our geometry
 * a pipeline with settings controlling how we'll draw triangles
 
 ```lua
@@ -161,5 +167,9 @@ framebuffer:blit_term_subpixel(term)
 So, what does this look like?
 
 ![Red triangle on a light blue background](https://user-images.githubusercontent.com/2530315/218593503-db54dedf-7e2f-41bf-905a-94d55845f1e3.png)
+
+Bit anticlimactic huh? All that for a triangle that doesn't even look 3D?!
+
+The next guide will create some spinning cubes that look a bit more 3Dish...
 
 # [Next steps: Cubes and Perspectives](https://github.com/exerro/v3d/wiki/Cubes-and-Perspectives)
