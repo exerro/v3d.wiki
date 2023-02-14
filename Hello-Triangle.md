@@ -120,15 +120,15 @@ pipeline:render_geometry(geometry, framebuffer, transform)
 
 ## Presenting the framebuffer
 
-Now, we've drawn the triangle to the framebuffer, but we still need to show that on the screen. We can use `blit_subpixel` to do this.
+Now, we've drawn the triangle to the framebuffer, but we still need to show that on the screen. We can use `blit_term_subpixel` to do this.
 
 ```lua
-framebuffer:blit_subpixel(term.current())
+framebuffer:blit_term_subpixel(term.current())
 ```
 
 This is telling the framebuffer to draw its contents using `term`. You can also pass `window` objects here, if desired.
 
-Note how we're calling `blit_subpixel` - this is because we created the framebuffer using `create_framebuffer_subpixel`.
+Note how we're calling `blit_term_subpixel` - this is because we created the framebuffer using `create_framebuffer_subpixel`.
 
 # Conclusion
 
