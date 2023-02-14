@@ -1,9 +1,9 @@
 
 # *WARNING:* This guide is outdated and no longer applies!
 
-This guide covers using more complex geometry and multiple camera angles.
+This guide covers using more complex geometry and transforms.
 
-The goal is to create a multi-coloured cube which we pan around dynamically.
+The goal is to create a multi-coloured cube which spins on the spot.
 
 # Setup
 
@@ -13,122 +13,109 @@ We'll start with some code to do the basics of rendering, as shown in the previo
 local v3d = require '/v3d'
 
 local framebuffer = v3d.create_framebuffer_subpixel(term.getSize())
-local camera = v3d.create_camera()
-local pipeline = v3d.create_pipeline()
-local geometry_list = {} -- this will store our cube later
+local transform = v3d.identity()
+local pipeline = v3d.create_pipeline {
+    layout = v3d.DEFAULT_LAYOUT,
+    colour_attribute = 'colour',
+}
 
--- TODO: create a cube and add it to geometry_list
+local geometry = error 'TODO' -- TODO: create a cube
 
-while true do -- we want to run this in a loop so we can see the camera rotating dynamically
+while true do -- we want to run this in a loop so we can see the cube rotating
 
-    -- TODO: update the camera to simulate panning around
+    -- TODO: update the transform to simulate spinning
 
     framebuffer:clear(colours.white)
-    pipeline:render_geometry(geometry_list, framebuffer, camera)
-    framebuffer:blit_subpixel(term)
+    pipeline:render_geometry(geometry, framebuffer, transform)
+    framebuffer:blit_term_subpixel(term)
     sleep(0.05)
 end
 ```
 
 # Create a cube
 
-To create the multi-coloured cube, we'll use a built in utility function called [`create_debug_cube`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_debug_cube). This returns a `V3DGeometry` instance with UVs and colour. Note, we don't use the UVs yet.
+To create the multi-coloured cube, we'll use a built in utility function called [`create_debug_cube`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_debug_cube). This returns a `V3DGeometryBuilder` instance which we can build.
 
 ```lua
-geometry_list[1] = v3d.create_debug_cube()
+local geometry = v3d.create_debug_cube():build()
 ```
 
-## Second cube
+## Update pipeline layout
 
-To better illustrate that it's the camera rotating around the cube, rather than the cube rotating, we'll add a second cube further to the left.
+The `create_debug_cube` function returns geometry with a different layout: [`v3d.DEBUG_CUBE_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddebug_cube_layout). This is because the cube contains a bunch of other information like UV values, face normals, face indices, and more.
+
+When we build it, the `V3DGeometry` will contain all this information mixed in with the position and colour that we care about. If we give this to a pipeline with the `v3d.DEFAULT_LAYOUT`, it'll get confused and either crash or draw something incorrect. We'll cover different ways of handling this in later guides, but for now we'll update the pipeline layout to match.
 
 ```lua
-geometry_list[2] = v3d.create_debug_cube(-1, 0, 0, 0.5)
+local pipeline = v3d.create_pipeline {
+    layout = v3d.DEBUG_CUBE_LAYOUT,
+    colour_attribute = 'colour',
+}
 ```
 
 ## Let's show it
 
-If we were to run our application at this point, we'd not see anything. This is because the camera is inside the first cube. By default, "back-face culling" is turned on, so the rasterizer won't draw any triangles that are facing away from us. Since we're inside the cube, all its triangles are facing away from us, and nothing is drawn.
+If we were to run our application at this point, we'd not see anything. This is because we're essentially "inside" the cube at (0, 0, 0), so every side of the cube is facing away from us and V3D is choosing not to draw them.
 
-To fix this, let's move the camera further back by increasing it's Z value. This will move us outside the cube, and far-enough away that we can see the second one too.
-
-```lua
-camera.z = 2
-```
-
-![image](https://user-images.githubusercontent.com/2530315/215272333-6517dc7a-7473-4b0e-8223-04b041bd21b1.png)
-
-# Rotate the camera
-
-We want the camera to rotate by a fixed amount every frame. To do this, we'll add to its `yRotation` value.
+To fix this, let's transform the cube in the Z direction by starting out with a different `transform`:
 
 ```lua
-    camera.yRotation = camera.yRotation + 0.04
+local transform = v3d.translate(0, 0, -2)
 ```
 
-However, since we're not moving the camera, it will very quickly be looking away from the cubes, and we won't be able to see anything.
+Moving the cube negative in the Z direction moves it further away from us.
 
-## Move the camera
+![Picture of front cube face](https://user-images.githubusercontent.com/2530315/218882723-c3612595-aa19-46c7-b358-36fcb13dfa94.png)
 
-Let's say we always want to be looking at the centre. To do this, we can use some trigonometry to work out the X and Z values for the camera position.
+# Rotate the cube
+
+We want the cube to rotate by a fixed amount every frame. To do this, we'll update the transform every frame to rotate it in the Y axis. We can combine transforms with the `*` operator. If we have two transforms `A` and `B`, `A * B` will give us a transform that does `B` first and then `A` afterwards.
+For us, we want to rotate the cube a bit more first every frame, then do the transform from the previous frame. This will look like `new_transform = old_transform * rotation_transform`.
 
 ```lua
-    local s = math.sin(camera.yRotation)
-    local c = math.cos(camera.yRotation)
-    local distance = 2
+while true do
+    transform = transform * v3d.rotate(0, 0.05, 0)
 
-    camera.x = s * distance
-    camera.z = c * distance
+    -- ...
 ```
 
-We can also remove the `camera.z = 2` line because we're updating it every frame now.
+![Video of rotating cube](https://user-images.githubusercontent.com/2530315/218883199-3aa2228d-e7a6-4a07-b7b5-ef7e8daecd01.gif)
 
-# Conclusion
+One thing we might want to do is use the `v3d.camera()` transform, which lets us provide a position, rotation, and FOV for an imaginary camera. It actually just creates a normal transform for us using translation, rotation, and scaling, but it'll make things look a bit nicer. We want to apply this after transforming our cube, so:
 
-To summarise everything from this guide, we've...
+```lua
+local transform = v3d.camera() * v3d.translate(0, 0, -2)
+```
 
-* Created the framebuffer, camera, and pipeline
-* Created two cubes using `create_debug_cube`
-* Ran a loop, drawing the cubes and presenting to the screen
-* Updated the camera position and direction in that loop
+Here's the full code:
 
 ```lua
 local v3d = require '/v3d'
 
 local framebuffer = v3d.create_framebuffer_subpixel(term.getSize())
-local camera = v3d.create_camera()
-local pipeline = v3d.create_pipeline()
-local geometry_list = {}
+local transform = v3d.camera() * v3d.translate(0, 0, -2)
+local pipeline = v3d.create_pipeline {
+    layout = v3d.DEBUG_CUBE_LAYOUT,
+    colour_attribute = 'colour',
+}
 
--- Create two cubes, one large central one, and a smaller one to the side.
-geometry_list[1] = v3d.create_debug_cube()
-geometry_list[2] = v3d.create_debug_cube(-2, 0, 0, 0.5)
+local geometry = v3d.create_debug_cube():build()
 
 while true do
-    -- Rotate the camera every frame.
-    camera.yRotation = camera.yRotation + 0.04
-
-    -- Position the camera every frame so it's looking at the centre.
-    local s = math.sin(camera.yRotation)
-    local c = math.cos(camera.yRotation)
-    local distance = 2
-
-    camera.x = s * distance
-    camera.z = c * distance
+    transform = transform * v3d.rotate(0, 0.05, 0)
 
     framebuffer:clear(colours.white)
-    pipeline:render_geometry(geometry_list, framebuffer, camera)
-    framebuffer:blit_subpixel(term)
+    pipeline:render_geometry(geometry, framebuffer, transform)
+    framebuffer:blit_term_subpixel(term)
     sleep(0.05)
 end
 ```
 
-![Video of two coloured cubes rotating](https://user-images.githubusercontent.com/2530315/215272815-d5c5e945-a901-4cd9-805f-6c3ca12229bd.gif)
+# Exercises
 
-You can see the code for this guide in the [examples/ folder](https://github.com/exerro/v3d/blob/main/examples/cubes_and_perspectives.lua)
+All we're doing is rotating the cube. Try playing with the transform. Here's some ideas for what you can put in the loop:
 
-# Exercise
-
-Instead of having the camera rotate and move by itself, try using your keyboard to control the camera. For example, when the left arrow is pressed, add a small value to the camera's Y rotation.
+* `transform = transform * v3d.rotate(0.05, 0.1, 0.2)` - spinning in many directions
+* `transform = v3d.rotate(0, 0.1, 0) * transform` - spinning around us
 
 # [Next steps: Depth Testing and Face Culling](https://github.com/exerro/v3d/wiki/Depth-Testing-and-Face-Culling)
