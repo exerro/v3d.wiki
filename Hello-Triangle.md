@@ -1,7 +1,7 @@
 
 This guide covers using the library to draw a simple triangle.
 
-A simple triangle might not sound like it deserves a whole tutorial, but it's a good introduction to the concepts behind V3D. We'll get into more fun stuff in the next guide! :)
+A simple triangle might not sound like it deserves a whole tutorial, but it's a good introduction to the concepts behind V3D.
 
 # Import the library
 
