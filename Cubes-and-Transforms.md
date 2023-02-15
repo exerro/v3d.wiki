@@ -1,6 +1,4 @@
 
-# *WARNING:* This guide is outdated and no longer applies!
-
 This guide covers using more complex geometry and transforms.
 
 The goal is to create a multi-coloured cube which spins on the spot.
@@ -81,10 +79,10 @@ while true do
 
 ![Video of rotating cube](https://user-images.githubusercontent.com/2530315/218883199-3aa2228d-e7a6-4a07-b7b5-ef7e8daecd01.gif)
 
-One thing we might want to do is use the `v3d.camera()` transform, which lets us provide a position, rotation, and FOV for an imaginary camera. It actually just creates a normal transform for us using translation, rotation, and scaling, but it'll make things look a bit nicer. We want to apply this after transforming our cube, so:
+One thing we might want to do is use the `v3d.camera()` transform, which lets us provide a position, rotation, and FOV for an imaginary camera. It actually just creates a normal transform for us using translation, rotation, and scaling, but it'll make things look a bit nicer. We want our imaginary camera to be at `(0, 0, 2)`, so we use this instead of the simple translation:
 
 ```lua
-local transform = v3d.camera() * v3d.translate(0, 0, -2)
+local transform = v3d.camera(0, 0, 2)
 ```
 
 Here's the full code:
@@ -93,7 +91,7 @@ Here's the full code:
 local v3d = require '/v3d'
 
 local framebuffer = v3d.create_framebuffer_subpixel(term.getSize())
-local transform = v3d.camera() * v3d.translate(0, 0, -2)
+local transform = v3d.camera(0, 0, 2)
 local pipeline = v3d.create_pipeline {
     layout = v3d.DEBUG_CUBE_LAYOUT,
     colour_attribute = 'colour',
@@ -117,5 +115,6 @@ All we're doing is rotating the cube. Try playing with the transform. Here's som
 
 * `transform = transform * v3d.rotate(0.05, 0.1, 0.2)` - spinning in many directions
 * `transform = v3d.rotate(0, 0.1, 0) * transform` - spinning around us
+* `transform = transform * v3d.rotate(0, 0.05, 0) * v3d.scale(0.99, 1, 1)` - rotating and getting thinner
 
 # [Next steps: Depth Testing and Face Culling](https://github.com/exerro/v3d/wiki/Depth-Testing-and-Face-Culling)
