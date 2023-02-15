@@ -4,7 +4,7 @@
 
 [[Hello Triangle]]
 
-[[Cubes and Perspectives]]
+[[Cubes and Transforms]]
 
 [[Depth Testing and Face Culling]]
 
