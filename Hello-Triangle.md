@@ -172,4 +172,9 @@ Bit anticlimactic huh? All that for a triangle that doesn't even look 3D?!
 
 The next guide will create some spinning cubes that look a bit more 3Dish...
 
-# [Next steps: Cubes and Perspectives](https://github.com/exerro/v3d/wiki/Cubes-and-Perspectives)
+# Exercises
+
+* Try changing the triangle vertex positions and see what happens.
+* If you're feeling brave, try adding a whole other triangle. This will require you to add 9 new numbers to the position data, and 1 new colour to the colour data.
+
+# [Next steps: Cubes and Transforms](https://github.com/exerro/v3d/wiki/Cubes-and-Transforms)
