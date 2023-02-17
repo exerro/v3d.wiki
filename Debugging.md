@@ -219,4 +219,4 @@ This wraps up this guide. We've gone over how to run your program with `v3dd` an
 
 In future guides, we'll be making use of `v3dd` to explain concepts and debug issues, so make sure you're comfortable using it.
 
-# [Next steps: Review](https://github.com/exerro/v3d/wiki/Guides-1-Review)
+# [Next steps: Chapter 1 Review](https://github.com/exerro/v3d/wiki/Chapter-1-Review)
