@@ -57,7 +57,7 @@ Let's start by looking through the objects. Use the up and down arrows to naviga
 
 ### Framebuffer
 
-If we look in the "Framebuffer" tree, we see a single framebuffer, "@V3DFramebuffer5". We can expand that to see the fields of the framebuffer: in this case, it's width and height.
+If we look in the "Framebuffer" tree, we see a single framebuffer, "@V3DFramebuffer5". We can expand that to see the fields of the framebuffer: width and height.
 
 ![](https://user-images.githubusercontent.com/2530315/219727470-cbf94131-0c7d-4d57-9e0d-41f3c635da4e.png)
 
@@ -65,7 +65,7 @@ If we look in the "Framebuffer" tree, we see a single framebuffer, "@V3DFramebuf
 
 ### Geometry
 
-Some objects have special details shown besides the fields. A good example of this is geometry, where we can view the raw data contained within the geometry.
+Some objects have special details shown as well as its fields. A good example of this is geometry, where we can view the raw data contained within the geometry.
 
 ![](https://user-images.githubusercontent.com/2530315/219728778-918889d4-4133-41f4-894e-350ab51e0793.png)
 
@@ -81,9 +81,7 @@ Moving on to the "Pipeline" tree, we can take a look at the pipeline we created 
 
 ![](https://user-images.githubusercontent.com/2530315/219730367-524e9bbd-f38f-4f9d-b969-b5b778ae11aa.png)
 
-As you can see, this differs to the options we provided when creating the pipeline. This is because the fields we didn't provide have defaulted to certain values which you can see here.
-
-If something isn't behaving how you'd expect, you can see exactly what it's doing here. For example, `pack_attributes` defaults to `true`, which affects how attribute values are passed into fragment shaders. Using this tool might help you find issues like that. Remember, you don't need to understand all the information `v3dd` gives to you right now.
+As you can see, this differs to the options we provided when creating the pipeline. This is because the fields we didn't provide have defaulted to certain values which you can see here. If something isn't behaving how you'd expect, you can see exactly what it's doing and might be able to find what's gone wrong more easily.
 
 ## Analysing the function calls
 
@@ -177,6 +175,8 @@ end
 Now, instead of using `v3dd -c`, we get rid of the `-c` flag. We should then see a rotating triangle. Then, press `f12` to view the capture view, and `backspace` to return to the program.
 
 ![](https://user-images.githubusercontent.com/2530315/219752657-879f079d-7738-4fc5-887b-fec8eef66470.png)
+
+You'll see less items in the "Calls" tree now, since you'll only be seeing what's been called since the last frame, and not all the functions we used at the start to create the objects.
 
 One interesting point is that you may see many transforms in the "Objects" tree, and the exact number may rise and fall. This is because we're constantly creating new transforms every frame, and the old ones don't get cleared up straight away (we rely on Lua's garbage collector to do that for us).
 
