@@ -117,4 +117,4 @@ All we're doing is rotating the cube. Try playing with the transform. Here's som
 * `transform = v3d.rotate(0, 0.1, 0) * transform` - spinning around us
 * `transform = transform * v3d.rotate(0, 0.05, 0) * v3d.scale(0.99, 1, 1)` - rotating and getting thinner
 
-# [Next steps: Depth Testing and Face Culling](https://github.com/exerro/v3d/wiki/Depth-Testing-and-Face-Culling)
+# [Next steps: Debugging](https://github.com/exerro/v3d/wiki/Debugging)
