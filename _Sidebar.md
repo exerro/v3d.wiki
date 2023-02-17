@@ -2,26 +2,26 @@
 
 [[Installation]]
 
-[[Hello Triangle]]
+[[Chapter 1]]
 
-[[Cubes and Transforms]]
+* [[Hello Triangle]]
+* [[Cubes and Transforms]]
+* [[Debugging]]
+* [[Chapter 1 Review]]
 
-[[Depth Testing and Face Culling]]
+[[Chapter 2]]
+* [[Depth Testing and Face Culling]]
+* [[Layouts and Fragment Shaders]]
+* [[Uniform Values]]
+* [[Statistics]]
+* [[Textures]]
+* [[Example: First Person Shooter]]
+* [[Chapter 2 Review]]
 
-[[Fragment Shaders]]
-
-[[Textures]]
-
-[[Debugging]]
-
-[[Example: First Person Shooter]]
-
-[[Loading Models]]
-
-[[Utilising Multiple Pipelines]]
-
-[[Camera Effects]]
-
-[[Advanced Usage]]
+[[Chapter 3]]
+* [[Multiple Pipelines]]
+* [[Loading Models]]
+* ???
+* [[Chapter 3 Review]]
 
 ### [[API Reference]]
