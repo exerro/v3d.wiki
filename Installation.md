@@ -5,15 +5,15 @@ V3D uses a custom build process to generate a usable version of the library. **D
 
 # Download a release
 
-## Using `wget`
+## Using the installer
 
-Since there are no releases currently, this isn't an option right now. This will be updated when a release is made.
+There's not currently an installer :/ sad times...
 
 ## Manual
 
-Check out the [Releases](https://github.com/exerro/v3d/releases) page and download `v3d.lua` from whatever version you want to use.
+Check out the [Releases](https://github.com/exerro/v3d/releases) page and download the respective files from whatever version you want to use.
 
-Place this file in the root of your computer, and that's all you need to do.
+Place the files in the root of your computer, and that's all you need to do.
 
 In newer versions of ComputerCraft, you should be able to drag-and-drop the file onto the computer.
 
