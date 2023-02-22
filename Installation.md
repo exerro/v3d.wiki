@@ -23,4 +23,4 @@ If you're using an emulator, navigate to the emulator's data folder and place it
 
 Clone the repository into your computer folder and run `v3d/tools/build` to build the library.
 
-# [Next steps: Hello Triangle](https://github.com/exerro/v3d/wiki/Hello-Triangle)
+# [Next steps: Chapter 1](https://github.com/exerro/v3d/wiki/Chapter-1)
