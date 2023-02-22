@@ -7,8 +7,6 @@ A simple triangle might not sound like it deserves a whole tutorial, but it's a 
 
 > If you've not downloaded the library yet, check out [[Installation]].
 
-> If you're completely new to 3D graphics, check out [[General 3D rendering]].
-
 To import the library, you just need to require it. Assuming it's at the root of your filesystem, use the following.
 
 ```lua
