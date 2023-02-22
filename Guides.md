@@ -10,5 +10,5 @@ This page is an index to the guides. If you're wanting to start from the beginni
 ### [[Chapter 1]]
 
 * [[Hello Triangle]]
-* [[Cubes and Perspectives]]
+* [[Cubes and Transforms]]
 * [[Depth Testing and Face Culling]]
