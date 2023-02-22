@@ -27,13 +27,9 @@ To create a framebuffer, we'll use the [`create_framebuffer_subpixel`](https://g
 local framebuffer = v3d.create_framebuffer_subpixel(term.getSize())
 ```
 
-This will create a full-screen framebuffer that's ready for "subpixel rendering" - a technique that lets us get higher resolution by utilising ComputerCraft's subpixel characters.
-
 ## Geometry
 
-The next object we'll create is some geometry. This is V3D's primitive type that contains triangles to draw. To do this, we need to create a geometry builder, add some data to it, and then build it.
-
-To create the geometry builder, we'll use the [`create_geometry_builder`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry_builder) function.
+The next object we'll create is some geometry, which is an object that contains triangles to draw. To do this, we need to create a geometry builder using [`create_geometry_builder`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry_builder), add some data to it, and then build it.
 
 ```lua
 local geometry = v3d.create_geometry_builder(v3d.DEFAULT_LAYOUT)
@@ -42,15 +38,15 @@ local geometry = v3d.create_geometry_builder(v3d.DEFAULT_LAYOUT)
     :build()
 ```
 
-The data we pass for the position is `{ x1, y1, z1, x2, y2, z2, x3, y3, z3 }`, which in this case corresponds to a triangle. We specify a single colour for the whole triangle by setting the data for colour. Note, we've made sure to specify the corners of the triangle in counter-clockwise order. By default, V3D won't draw the triangle if it's clockwise.
+The parameter to [`create_geometry_builder`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry_builder) is [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefaultlayout). We'll cover layouts in a later guide, but this tells V3D that our geometry should have a position and colour.
 
-Once we're done adding data, we use [`build()`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometrybuilderbuild) to get a [`V3DGeometry`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometry) instance which contains our data in an optimised format used for drawing.
+The data we pass for "position" is formatted like `{ x1, y1, z1, x2, y2, z2, x3, y3, z3 }`, which in this case corresponds to a triangle. We specify a single colour for the whole triangle by setting the data for "colour". Note, we've made sure to specify the corners of the triangle in counter-clockwise order. By default, V3D won't draw the triangle if it's clockwise.
 
-The first parameter to [`create_geometry_builder`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_geometry_builder) is [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefaultlayout). We'll cover layouts in a later guide, but this tells V3D that our geometry should have a position and colour.
+Once we're done adding data, we use [`build()`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometrybuilderbuild) to get a [`V3DGeometry`](https://github.com/exerro/v3d/wiki/API-Reference#v3dgeometry) instance which contains our data in an optimised format.
 
 ## Transforms
 
-V3D lets us transform our geometry as we draw it, which lets us move around in the world and move objects without changing their underlying geometry. We could move the triangle round by rotating it, flipping it, making it grow and shrink, etc. However, we don't need to use this feature yet because the positions we specified in the previous step will work fine for this guide. Despite this, we still need to provide a transform when we draw the triangle, so we'll use one that does nothing: [`v3d.identity()`](https://github.com/exerro/v3d/wiki/API-Reference#v3didentity).
+V3D lets us transform our geometry as we draw it, which lets us move around in the world and move objects without changing their underlying geometry. We could move the triangle round by rotating it, flipping it, making it grow and shrink, etc. However, won't use any transformations in this guide. Despite this, we still need to provide a transform when we draw the triangle, so we'll use one that does nothing: [`v3d.identity()`](https://github.com/exerro/v3d/wiki/API-Reference#v3didentity).
 
 ```lua
 local transform = v3d.identity()
@@ -60,7 +56,7 @@ local transform = v3d.identity()
 
 The final object to create is a "pipeline", which is the least intuitive of them all. A pipeline is an object which lets you actually draw triangles to a framebuffer. It's given some settings upon creation which control how it draws those triangles, including which features you want to use, and what kinds of geometry it's compatible with.
 
-The pipeline we'll use here doesn't do anything fancy. We can create a simple pipeline using the [`create_pipeline`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_pipeline) function.
+We can create a simple pipeline using the [`create_pipeline`](https://github.com/exerro/v3d/wiki/API-Reference#v3dcreate_pipeline) function.
 
 ```lua
 local pipeline = v3d.create_pipeline {
@@ -71,7 +67,7 @@ local pipeline = v3d.create_pipeline {
 
 There are lots of settings you can provide when creating a pipeline which we'll cover in later guides. The ones we've used here are `layout` and `colour_attribute`.
 
-`layout` tells V3D what kinds of geometry the pipeline will be drawing. This needs to match the layout of your geometry. We specified [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefault_layout) when we created the geometry builder in a previous step, so the pipeline must have that layout. If changed the layout of our geometry, we'd need to change the pipeline's layout too.
+`layout` tells V3D what kinds of geometry the pipeline will be drawing. This needs to match the layout of your geometry. We specified [`v3d.DEFAULT_LAYOUT`](https://github.com/exerro/v3d/wiki/API-Reference#v3ddefault_layout) when we created the geometry builder in a previous step, so the pipeline must have that layout.
 
 `colour_attribute` tells V3D that we want to draw a single colour per face, and that it should use the `'colour'` attribute to get that colour. This matches up with the 'colour' data we set when creating our geometry. We'll cover attributes in more detail in a later guide.
 
@@ -125,8 +121,6 @@ framebuffer:blit_term_subpixel(term.current())
 ```
 
 This is telling the framebuffer to draw its contents using `term`. You can also pass `window` objects here, if desired.
-
-Note how we're calling `blit_term_subpixel` - this is because we created the framebuffer using `create_framebuffer_subpixel`.
 
 # Conclusion
 
