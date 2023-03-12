@@ -86,7 +86,7 @@ Data | M | Arbitrary encoded data. For floats (see "type" above), it's encoded b
 
 ## Implementation pseudocode
 
-```
+```lua
 function decode_model(bytes)
     if bytes[1] ~= SIG_BYTE_1 or bytes[2] ~= SIG_BYTE_2 or ... then
         return false, "Signature mismatch"
