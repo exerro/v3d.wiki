@@ -148,7 +148,7 @@ end
 Going back to the initial metrics for success, we can see:
 * Usable - we use standard `obj2fmt` programs to convert common formats to this one, making it very usable
 * Simple - as a binary format it has a fairly simple structure. Decoding is pretty trivial, even falling back on Lua strings for complex-to-decode objects.
-* Compatible - there are many measures making features optional but still supported. Embeds allow models to include texture information but make it easy to ignore if textures aren't used. Independent attributes allow models to contain lots of information and let the library decide which information to actually use.
+* Compatible - there are many measures making features optional but still supported. Embeds allow models to include texture information but make it easy to ignore if textures aren't used. Independent attributes allow models to contain lots of information and let the library decide which information to actually use. For example, Pine3D could look for specific attributes like position or char and make sure they're per-face/per-vertex as required.
 * Compact - the binary format is pretty compact, idk. Encoding might also support compression information in the future, further reducing sizes.
 
 It's worth noting that this is far from a specification - it's just an idea to get feedback on. If everyone's happy, I can further specify the details and come up with better example code.
