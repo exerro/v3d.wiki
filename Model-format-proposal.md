@@ -47,7 +47,7 @@ At a high level, model files will follow this structure and be binary based:
 At a high level, objects should support V3D-style attributes, i.e. a list of independent attributes structured like this:
 
 Attribute field | Size (bytes) | Description
--|-
+-|-|-
 Type | 1 | Bitwise flags encoding whether attribute is per-face or per-vertex, whether the attribute refers to an embed, and whether the attribute is a float
 Name | 1 + N | Name of the attribute, e.g. `'position'` as a `0` terminated string
 Components | 1 | Number of components each attribute stores, e.g. 3 for position
