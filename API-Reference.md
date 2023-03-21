@@ -4,10 +4,10 @@
 * [`v3d`](#v3d)
   * [`v3d.create_debug_cube()`](#v3dcreate_debug_cube)
   * [`v3d.create_texture_sampler()`](#v3dcreate_texture_sampler)
-  * [`v3d.create_format()`](#v3dcreate_format)
+  * [`v3d.create_layout()`](#v3dcreate_layout)
   * [`v3d.create_framebuffer()`](#v3dcreate_framebuffer)
   * [`v3d.create_framebuffer_subpixel()`](#v3dcreate_framebuffer_subpixel)
-  * [`v3d.create_layout()`](#v3dcreate_layout)
+  * [`v3d.create_format()`](#v3dcreate_format)
   * [`v3d.create_geometry_builder()`](#v3dcreate_geometry_builder)
   * [`v3d.identity()`](#v3didentity)
   * [`v3d.translate()`](#v3dtranslate)
@@ -15,30 +15,24 @@
   * [`v3d.rotate()`](#v3drotate)
   * [`v3d.camera()`](#v3dcamera)
   * [`v3d.create_pipeline()`](#v3dcreate_pipeline)
-  * [`v3d.create_shaded_pipeline()`](#v3dcreate_shaded_pipeline)
-  * [`v3d.create_flat_pipeline()`](#v3dcreate_flat_pipeline)
 * [`CCTermAPI`](#cctermapi)
-* [`V3DAttachment`](#v3dattachment)
-* [`V3DAttachmentName`](#v3dattachmentname)
-* [`V3DAttachmentType`](#v3dattachmenttype)
 * [`V3DAttribute`](#v3dattribute)
 * [`V3DAttributeName`](#v3dattributename)
-* [`V3DCommonPipelineOptions`](#v3dcommonpipelineoptions)
 * [`V3DCullFace`](#v3dcullface)
-* [`V3DFlatPipelineOptions`](#v3dflatpipelineoptions)
+* [`V3DDepthTestOptions`](#v3ddepthtestoptions)
 * [`V3DFormat`](#v3dformat)
-  * [`V3DFormat:add_attachment()`](#v3dformatadd_attachment)
-  * [`V3DFormat:drop_attachment()`](#v3dformatdrop_attachment)
-  * [`V3DFormat:has_attachment()`](#v3dformathas_attachment)
-  * [`V3DFormat:get_attachment()`](#v3dformatget_attachment)
+  * [`V3DFormat:add_vertex_attribute()`](#v3dformatadd_vertex_attribute)
+  * [`V3DFormat:add_face_attribute()`](#v3dformatadd_face_attribute)
+  * [`V3DFormat:drop_attribute()`](#v3dformatdrop_attribute)
+  * [`V3DFormat:has_attribute()`](#v3dformathas_attribute)
+  * [`V3DFormat:get_attribute()`](#v3dformatget_attribute)
 * [`V3DFragmentShader`](#v3dfragmentshader)
+* [`V3DFragmentShaderOptions`](#v3dfragmentshaderoptions)
 * [`V3DFramebuffer`](#v3dframebuffer)
   * [`V3DFramebuffer:get_buffer()`](#v3dframebufferget_buffer)
   * [`V3DFramebuffer:clear()`](#v3dframebufferclear)
   * [`V3DFramebuffer:blit_term_subpixel()`](#v3dframebufferblit_term_subpixel)
-  * [`V3DFramebuffer:blit_term_subpixel_depth()`](#v3dframebufferblit_term_subpixel_depth)
   * [`V3DFramebuffer:blit_graphics()`](#v3dframebufferblit_graphics)
-  * [`V3DFramebuffer:blit_graphics_depth()`](#v3dframebufferblit_graphics_depth)
 * [`V3DGeometry`](#v3dgeometry)
   * [`V3DGeometry:to_builder()`](#v3dgeometryto_builder)
 * [`V3DGeometryBuilder`](#v3dgeometrybuilder)
@@ -49,12 +43,14 @@
   * [`V3DGeometryBuilder:insert()`](#v3dgeometrybuilderinsert)
   * [`V3DGeometryBuilder:cast()`](#v3dgeometrybuildercast)
   * [`V3DGeometryBuilder:build()`](#v3dgeometrybuilderbuild)
+* [`V3DLayer`](#v3dlayer)
+* [`V3DLayerName`](#v3dlayername)
+* [`V3DLayerType`](#v3dlayertype)
 * [`V3DLayout`](#v3dlayout)
-  * [`V3DLayout:add_vertex_attribute()`](#v3dlayoutadd_vertex_attribute)
-  * [`V3DLayout:add_face_attribute()`](#v3dlayoutadd_face_attribute)
-  * [`V3DLayout:drop_attribute()`](#v3dlayoutdrop_attribute)
-  * [`V3DLayout:has_attribute()`](#v3dlayouthas_attribute)
-  * [`V3DLayout:get_attribute()`](#v3dlayoutget_attribute)
+  * [`V3DLayout:add_layer()`](#v3dlayoutadd_layer)
+  * [`V3DLayout:drop_layer()`](#v3dlayoutdrop_layer)
+  * [`V3DLayout:has_layer()`](#v3dlayouthas_layer)
+  * [`V3DLayout:get_layer()`](#v3dlayoutget_layer)
 * [`V3DPackedFragmentShader`](#v3dpackedfragmentshader)
 * [`V3DPipeline`](#v3dpipeline)
   * [`V3DPipeline:render_geometry()`](#v3dpipelinerender_geometry)
@@ -62,7 +58,6 @@
   * [`V3DPipeline:get_uniform()`](#v3dpipelineget_uniform)
   * [`V3DPipeline:list_uniforms()`](#v3dpipelinelist_uniforms)
 * [`V3DPipelineOptions`](#v3dpipelineoptions)
-* [`V3DShadedPipelineOptions`](#v3dshadedpipelineoptions)
 * [`V3DStatistics`](#v3dstatistics)
 * [`V3DStatisticsOptions`](#v3dstatisticsoptions)
 * [`V3DTransform`](#v3dtransform)
@@ -85,18 +80,18 @@ Name | Type | Description
 -|-|-
 `CULL_FRONT_FACE` | [`V3DCullFace`](#v3dcullface) | Specify to cull (not draw) the front face (facing towards the camera).
 `CULL_BACK_FACE` | [`V3DCullFace`](#v3dcullface) | Specify to cull (not draw) the back face (facing away from the camera).
-`COLOUR_FORMAT` | [`V3DFormat`](#v3dformat) | Framebuffer format with just a colour attachment.
-`COLOUR_DEPTH_FORMAT` | [`V3DFormat`](#v3dformat) | Framebuffer format with colour and depth attachments.
-`DEFAULT_LAYOUT` | [`V3DLayout`](#v3dlayout) | A default layout containing just position and colour attributes.
-`UV_LAYOUT` | [`V3DLayout`](#v3dlayout) | A layout containing just position and UV attributes, useful for textures or other UV based rendering.
-`DEBUG_CUBE_LAYOUT` | [`V3DLayout`](#v3dlayout) | The layout used by [`v3d.create_debug_cube`](#v3dcreate_debug_cube), containing the following attributes:<br> `position` - numeric vertex attribute - 3 components<br> `uv` - numeric vertex attribute - 2 components<br> `colour` - face attribute - 1 components<br> `face_normal` - face attribute - 3 components<br> `face_index` - face attribute - 1 components<br> `side_index` - face attribute - 1 components<br> `side_name` - face attribute - 1 components
+`COLOUR_LAYOUT` | [`V3DLayout`](#v3dlayout) | Framebuffer layout with just a colour layer.
+`COLOUR_DEPTH_LAYOUT` | [`V3DLayout`](#v3dlayout) | Framebuffer layout with colour and depth layers.
+`DEFAULT_FORMAT` | [`V3DFormat`](#v3dformat) | A default format containing just position and colour attributes.
+`UV_FORMAT` | [`V3DFormat`](#v3dformat) | A format containing just position and UV attributes, useful for textures or other UV based rendering.
+`DEBUG_CUBE_FORMAT` | [`V3DFormat`](#v3dformat) | The format used by [`v3d.create_debug_cube`](#v3dcreate_debug_cube), containing the following attributes:<br> `position` - numeric vertex attribute - 3 components<br> `uv` - numeric vertex attribute - 2 components<br> `colour` - face attribute - 1 components<br> `face_normal` - face attribute - 3 components<br> `face_index` - face attribute - 1 components<br> `side_index` - face attribute - 1 components<br> `side_name` - face attribute - 1 components
 
 ## Functions
 
 ### `v3d.create_debug_cube()`
 
-Create a [`V3DGeometryBuilder`](#v3dgeometrybuilder) cube in the [`v3d.DEBUG_CUBE_LAYOUT`](#v3ddebug_cube_layout)
-layout.
+Create a [`V3DGeometryBuilder`](#v3dgeometrybuilder) cube in the [`v3d.DEBUG_CUBE_FORMAT`](#v3ddebug_cube_format)
+format.
 
 #### Signature
 
@@ -135,22 +130,22 @@ Name | Type | Description
 
 #### Returns [`V3DFragmentShader`](#v3dfragmentshader)
 
-### `v3d.create_format()`
+### `v3d.create_layout()`
 
-Create an empty [`V3DFormat`](#v3dformat).
-See also: [`v3d.COLOUR`](#v3dcolour), [`v3d.COLOUR_DEPTH_FORMAT`](#v3dcolour_depth_format)
+Create an empty [`V3DLayout`](#v3dlayout).
+See also: [`v3d.COLOUR_LAYOUT`](#v3dcolour_layout), [`v3d.COLOUR_DEPTH_LAYOUT`](#v3dcolour_depth_layout)
 
 #### Signature
 
 ```lua
-function v3d.create_format(): V3DFormat
+function v3d.create_layout(): V3DLayout
 ```
 
 #### Parameters
 
 This function has no parameters.
 
-#### Returns [`V3DFormat`](#v3dformat)
+#### Returns [`V3DLayout`](#v3dlayout)
 
 ### `v3d.create_framebuffer()`
 
@@ -162,14 +157,14 @@ Note, for using subpixel rendering (you probably are), use
 #### Signature
 
 ```lua
-function v3d.create_framebuffer(format, width, height, label): V3DFramebuffer
+function v3d.create_framebuffer(layout, width, height, label): V3DFramebuffer
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`format` | [`V3DFormat`](#v3dformat) | Format of the framebuffer, i.e. what data it contains.
+`layout` | [`V3DLayout`](#v3dlayout) | Layout of the framebuffer, i.e. what data it contains.
 `width` | `integer`  | Width of the framebuffer in pixels
 `height` | `integer`  | Height of the framebuffer in pixels
 `label` | `string`  \| `nil`  | Optional label for debugging
@@ -184,51 +179,51 @@ pixels, suitable for rendering subpixels.
 #### Signature
 
 ```lua
-function v3d.create_framebuffer_subpixel(format, width, height, label): V3DFramebuffer
+function v3d.create_framebuffer_subpixel(layout, width, height, label): V3DFramebuffer
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`format` | [`V3DFormat`](#v3dformat) | Format of the framebuffer, i.e. what data it contains.
+`layout` | [`V3DLayout`](#v3dlayout) | Layout of the framebuffer, i.e. what data it contains.
 `width` | `integer`  | Width of the framebuffer in full screen pixels
 `height` | `integer`  | Height of the framebuffer in full screen pixels
 `label` | `string`  \| `nil`  | Optional label for debugging
 
 #### Returns [`V3DFramebuffer`](#v3dframebuffer)
 
-### `v3d.create_layout()`
+### `v3d.create_format()`
 
-Create an empty [`V3DLayout`](#v3dlayout).
+Create an empty [`V3DFormat`](#v3dformat).
 
 #### Signature
 
 ```lua
-function v3d.create_layout(): V3DLayout
+function v3d.create_format(): V3DFormat
 ```
 
 #### Parameters
 
 This function has no parameters.
 
-#### Returns [`V3DLayout`](#v3dlayout)
+#### Returns [`V3DFormat`](#v3dformat)
 
 ### `v3d.create_geometry_builder()`
 
-Create an empty [`V3DGeometryBuilder`](#v3dgeometrybuilder) with the given layout.
+Create an empty [`V3DGeometryBuilder`](#v3dgeometrybuilder) with the given format.
 
 #### Signature
 
 ```lua
-function v3d.create_geometry_builder(layout): V3DGeometryBuilder
+function v3d.create_geometry_builder(format): V3DGeometryBuilder
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`layout` | [`V3DLayout`](#v3dlayout) | Initial layout, which can be changed with [`V3DGeometryBuilder.cast`](#v3dgeometrybuildercast).
+`format` | [`V3DFormat`](#v3dformat) | Initial format, which can be changed with [`V3DGeometryBuilder.cast`](#v3dgeometrybuildercast).
 
 #### Returns [`V3DGeometryBuilder`](#v3dgeometrybuilder)
 
@@ -414,7 +409,7 @@ defaults.
 Example usage:
 ```lua
 local pipeline = v3d.create_pipeline {
-layout = v3d.DEFAULT_LAYOUT,
+format = v3d.DEFAULT_FORMAT,
 cull_face = false,
 }
 ```
@@ -434,70 +429,18 @@ Name | Type | Description
 
 #### Returns [`V3DPipeline`](#v3dpipeline)
 
-### `v3d.create_shaded_pipeline()`
-
-Create a [`V3DPipeline`](#v3dpipeline) with the given options. Options can be omitted to
-use defaults, and any field within the options can also be omitted to use
-defaults.
-
-Example usage:
-```lua
-TODO
-```
-
-#### Signature
-
-```lua
-function v3d.create_shaded_pipeline(options, label): V3DPipeline
-```
-
-#### Parameters
-
-Name | Type | Description
--|-|-
-`options` | [`V3DShadedPipelineOptions`](#v3dshadedpipelineoptions) | Immutable options for the pipeline.
-`label` | `string`  \| `nil`  | Optional label for debugging
-
-#### Returns [`V3DPipeline`](#v3dpipeline)
-
-### `v3d.create_flat_pipeline()`
-
-Create a [`V3DPipeline`](#v3dpipeline) with the given options. Options can be omitted to
-use defaults, and any field within the options can also be omitted to use
-defaults.
-
-Example usage:
-```lua
-TODO
-```
-
-#### Signature
-
-```lua
-function v3d.create_flat_pipeline(options, label): V3DPipeline
-```
-
-#### Parameters
-
-Name | Type | Description
--|-|-
-`options` | [`V3DFlatPipelineOptions`](#v3dflatpipelineoptions) | Immutable options for the pipeline.
-`label` | `string`  \| `nil`  | Optional label for debugging
-
-#### Returns [`V3DPipeline`](#v3dpipeline)
-
 ---
 
-# `V3DAttachmentName`
+# `V3DLayerName`
 
 ## Alias of `string` 
 
-Name of an attachment. Should be a string matching the following Lua
-pattern: `[a-zA-Z][a-zA-Z0-9_]*`.
+Name of a layer. Should be a string matching the following Lua pattern:
+`[a-zA-Z][a-zA-Z0-9_]*`.
 
 ---
 
-# `V3DAttachmentType`
+# `V3DLayerType`
 
 ## Alias of `'palette-index'` | `'exp-palette-index'` | `'depth-reciprocal'` | `'any-numeric'` | `'any'`
 
@@ -505,7 +448,7 @@ Missing documentation.
 
 ---
 
-# `V3DAttachment`
+# `V3DLayer`
 
 Missing documentation.
 
@@ -513,8 +456,8 @@ Missing documentation.
 
 Name | Type | Description
 -|-|-
-`name` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
-`type` | [`V3DAttachmentType`](#v3dattachmenttype) | Missing documentation.
+`name` | [`V3DLayerName`](#v3dlayername) | Missing documentation.
+`type` | [`V3DLayerType`](#v3dlayertype) | Missing documentation.
 `components` | `integer`  | Missing documentation.
 
 ## Functions
@@ -523,7 +466,7 @@ This type has no functions.
 
 ---
 
-# `V3DFormat`
+# `V3DLayout`
 
 Missing documentation.
 
@@ -531,89 +474,89 @@ Missing documentation.
 
 Name | Type | Description
 -|-|-
-`attachments` | [`V3DAttachment`](#v3dattachment)`[]` | Missing documentation.
+`layers` | [`V3DLayer`](#v3dlayer)`[]` | Missing documentation.
 
 ## Functions
 
-### `V3DFormat:add_attachment()`
+### `V3DLayout:add_layer()`
 
 Missing documentation.
 
 #### Signature
 
 ```lua
-function V3DFormat:add_attachment(name, type, components): V3DFormat
+function V3DLayout:add_layer(name, type, components): V3DLayout
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`name` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
-`type` | [`V3DAttachmentType`](#v3dattachmenttype) | Missing documentation.
+`name` | [`V3DLayerName`](#v3dlayername) | Missing documentation.
+`type` | [`V3DLayerType`](#v3dlayertype) | Missing documentation.
 `components` | `integer`  | Missing documentation.
 
-#### Returns [`V3DFormat`](#v3dformat)
+#### Returns [`V3DLayout`](#v3dlayout)
 
-### `V3DFormat:drop_attachment()`
-
-Missing documentation.
-
-#### Signature
-
-```lua
-function V3DFormat:drop_attachment(attachment): V3DFormat
-```
-
-#### Parameters
-
-Name | Type | Description
--|-|-
-`attachment` | [`V3DAttachmentName`](#v3dattachmentname) \| [`V3DAttachment`](#v3dattachment) | Missing documentation.
-
-#### Returns [`V3DFormat`](#v3dformat)
-
-### `V3DFormat:has_attachment()`
+### `V3DLayout:drop_layer()`
 
 Missing documentation.
 
 #### Signature
 
 ```lua
-function V3DFormat:has_attachment(attachment): boolean
+function V3DLayout:drop_layer(layer): V3DLayout
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`attachment` | [`V3DAttachmentName`](#v3dattachmentname) \| [`V3DAttachment`](#v3dattachment) | Missing documentation.
+`layer` | [`V3DLayerName`](#v3dlayername) \| [`V3DLayer`](#v3dlayer) | Missing documentation.
+
+#### Returns [`V3DLayout`](#v3dlayout)
+
+### `V3DLayout:has_layer()`
+
+Missing documentation.
+
+#### Signature
+
+```lua
+function V3DLayout:has_layer(layer): boolean
+```
+
+#### Parameters
+
+Name | Type | Description
+-|-|-
+`layer` | [`V3DLayerName`](#v3dlayername) \| [`V3DLayer`](#v3dlayer) | Missing documentation.
 
 #### Returns `boolean` 
 
-### `V3DFormat:get_attachment()`
+### `V3DLayout:get_layer()`
 
 Missing documentation.
 
 #### Signature
 
 ```lua
-function V3DFormat:get_attachment(name): V3DAttachment | nil
+function V3DLayout:get_layer(name): V3DLayer | nil
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`name` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
+`name` | [`V3DLayerName`](#v3dlayername) | Missing documentation.
 
-#### Returns [`V3DAttachment`](#v3dattachment) | `nil` 
+#### Returns [`V3DLayer`](#v3dlayer) | `nil` 
 
 ---
 
 # `CCTermAPI`
 
-## Alias of {}
+## Alias of `table` 
 
 ComputerCraft native terminal objects, for example `term` or `window`
 objects.
@@ -628,7 +571,7 @@ Stores the per-pixel data for rendered triangles.
 
 Name | Type | Description
 -|-|-
-`format` | [`V3DFormat`](#v3dformat) | Format of the framebuffer which determines which data the framebuffer stores.
+`layout` | [`V3DLayout`](#v3dlayout) | Layout of the framebuffer which determines which data the framebuffer stores.
 `width` | `integer`  | Width of the framebuffer in pixels. Note, if you're using subpixel rendering, this includes the subpixels, e.g. a 51x19 screen would have a width of 102 pixels in its framebuffer.
 `height` | `integer`  | Height of the framebuffer in pixels. Note, if you're using subpixel rendering, this includes the subpixels, e.g. a 51x19 screen would have a height of 57 pixels in its framebuffer.
 
@@ -636,26 +579,26 @@ Name | Type | Description
 
 ### `V3DFramebuffer:get_buffer()`
 
-Get the data for a given attachment
+Get the data for a given layer.
 
 #### Signature
 
 ```lua
-function V3DFramebuffer:get_buffer(attachment): unknown[]
+function V3DFramebuffer:get_buffer(layer): unknown[]
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`attachment` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
+`layer` | [`V3DLayerName`](#v3dlayername) | Missing documentation.
 
 #### Returns `unknown` `[]`
 
 ### `V3DFramebuffer:clear()`
 
-Sets the data for the entire attachment to a particular value. If `value` is
-nil, a default value based on the attachment's type will be used, as
+Sets the data for the entire layer to a particular value. If `value` is
+nil, a default value based on the layer's type will be used, as
 follows:
 Type | Default
 -|-
@@ -668,14 +611,14 @@ Type | Default
 #### Signature
 
 ```lua
-function V3DFramebuffer:clear(attachment, value): nil
+function V3DFramebuffer:clear(layer, value): nil
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`attachment` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
+`layer` | [`V3DLayerName`](#v3dlayername) | Missing documentation.
 `value` | `any`  \| `nil`  | Missing documentation.
 
 #### Returns `nil` 
@@ -688,7 +631,7 @@ using subpixel conversion.
 #### Signature
 
 ```lua
-function V3DFramebuffer:blit_term_subpixel(term, attachment, dx, dy): nil
+function V3DFramebuffer:blit_term_subpixel(term, layer, dx, dy): nil
 ```
 
 #### Parameters
@@ -696,30 +639,9 @@ function V3DFramebuffer:blit_term_subpixel(term, attachment, dx, dy): nil
 Name | Type | Description
 -|-|-
 `term` | [`CCTermAPI`](#cctermapi) | CC term API, e.g. 'term', or a window object you want to draw to.
-`attachment` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
+`layer` | [`V3DLayerName`](#v3dlayername) | Missing documentation.
 `dx` | `integer`  \| `nil`  | Horizontal integer pixel offset when drawing. 0 (default) means no offset.
 `dy` | `integer`  \| `nil`  | Vertical integer pixel offset when drawing. 0 (default) means no offset.
-
-#### Returns `nil` 
-
-### `V3DFramebuffer:blit_term_subpixel_depth()`
-
-Similar to `blit_subpixel` but draws the depth instead of colour.
-
-#### Signature
-
-```lua
-function V3DFramebuffer:blit_term_subpixel_depth(term, dx, dy, update_palette): nil
-```
-
-#### Parameters
-
-Name | Type | Description
--|-|-
-`term` | [`CCTermAPI`](#cctermapi) | CC term API, e.g. 'term', or a window object you want to draw to.
-`dx` | `integer`  \| `nil`  | Horizontal integer pixel offset when drawing. 0 (default) means no offset.
-`dy` | `integer`  \| `nil`  | Vertical integer pixel offset when drawing. 0 (default) means no offset.
-`update_palette` | `boolean`  \| `nil`  | Whether to update the term palette to better show depth. Defaults to true.
 
 #### Returns `nil` 
 
@@ -730,7 +652,7 @@ Missing documentation.
 #### Signature
 
 ```lua
-function V3DFramebuffer:blit_graphics(term, attachment, dx, dy): nil
+function V3DFramebuffer:blit_graphics(term, layer, dx, dy): nil
 ```
 
 #### Parameters
@@ -738,30 +660,9 @@ function V3DFramebuffer:blit_graphics(term, attachment, dx, dy): nil
 Name | Type | Description
 -|-|-
 `term` | [`CCTermAPI`](#cctermapi) | CC term API, e.g. 'term', or a window object you want to draw to.
-`attachment` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
+`layer` | [`V3DLayerName`](#v3dlayername) | Missing documentation.
 `dx` | `integer`  \| `nil`  | Horizontal integer pixel offset when drawing. 0 (default) means no offset.
 `dy` | `integer`  \| `nil`  | Vertical integer pixel offset when drawing. 0 (default) means no offset.
-
-#### Returns `nil` 
-
-### `V3DFramebuffer:blit_graphics_depth()`
-
-Missing documentation.
-
-#### Signature
-
-```lua
-function V3DFramebuffer:blit_graphics_depth(term, dx, dy, update_palette): nil
-```
-
-#### Parameters
-
-Name | Type | Description
--|-|-
-`term` | [`CCTermAPI`](#cctermapi) | CC term API, e.g. 'term', or a window object you want to draw to.
-`dx` | `integer`  \| `nil`  | Horizontal integer pixel offset when drawing. 0 (default) means no offset.
-`dy` | `integer`  \| `nil`  | Vertical integer pixel offset when drawing. 0 (default) means no offset.
-`update_palette` | `boolean`  \| `nil`  | Whether to update the term palette to better show depth. Defaults to true.
 
 #### Returns `nil` 
 
@@ -778,7 +679,7 @@ Name of an attribute. Should be a string matching the following Lua pattern:
 
 # `V3DAttribute`
 
-An attribute in a layout. Attributes represent a unit of data that can form
+An attribute in a format. Attributes represent a unit of data that can form
 vertices or faces of geometry. For example, "position" might be an
 attribute, as well as "colour" or "uv". Attributes have a number of fields
 that describe how much information is stored, and how it may be used.
@@ -799,7 +700,7 @@ This type has no functions.
 
 ---
 
-# `V3DLayout`
+# `V3DFormat`
 
 Missing documentation.
 
@@ -813,14 +714,14 @@ Name | Type | Description
 
 ## Functions
 
-### `V3DLayout:add_vertex_attribute()`
+### `V3DFormat:add_vertex_attribute()`
 
 Missing documentation.
 
 #### Signature
 
 ```lua
-function V3DLayout:add_vertex_attribute(name, size, is_numeric): V3DLayout
+function V3DFormat:add_vertex_attribute(name, size, is_numeric): V3DFormat
 ```
 
 #### Parameters
@@ -831,16 +732,16 @@ Name | Type | Description
 `size` | `integer`  | Missing documentation.
 `is_numeric` | `true`  \| `false`  | Missing documentation.
 
-#### Returns [`V3DLayout`](#v3dlayout)
+#### Returns [`V3DFormat`](#v3dformat)
 
-### `V3DLayout:add_face_attribute()`
+### `V3DFormat:add_face_attribute()`
 
 Missing documentation.
 
 #### Signature
 
 ```lua
-function V3DLayout:add_face_attribute(name, size): V3DLayout
+function V3DFormat:add_face_attribute(name, size): V3DFormat
 ```
 
 #### Parameters
@@ -850,16 +751,16 @@ Name | Type | Description
 `name` | [`V3DAttributeName`](#v3dattributename) | Missing documentation.
 `size` | `integer`  | Missing documentation.
 
-#### Returns [`V3DLayout`](#v3dlayout)
+#### Returns [`V3DFormat`](#v3dformat)
 
-### `V3DLayout:drop_attribute()`
+### `V3DFormat:drop_attribute()`
 
 Missing documentation.
 
 #### Signature
 
 ```lua
-function V3DLayout:drop_attribute(attribute): V3DLayout
+function V3DFormat:drop_attribute(attribute): V3DFormat
 ```
 
 #### Parameters
@@ -868,16 +769,16 @@ Name | Type | Description
 -|-|-
 `attribute` | [`V3DAttributeName`](#v3dattributename) \| [`V3DAttribute`](#v3dattribute) | Missing documentation.
 
-#### Returns [`V3DLayout`](#v3dlayout)
+#### Returns [`V3DFormat`](#v3dformat)
 
-### `V3DLayout:has_attribute()`
+### `V3DFormat:has_attribute()`
 
 Missing documentation.
 
 #### Signature
 
 ```lua
-function V3DLayout:has_attribute(attribute): boolean
+function V3DFormat:has_attribute(attribute): boolean
 ```
 
 #### Parameters
@@ -888,14 +789,14 @@ Name | Type | Description
 
 #### Returns `boolean` 
 
-### `V3DLayout:get_attribute()`
+### `V3DFormat:get_attribute()`
 
 Missing documentation.
 
 #### Signature
 
 ```lua
-function V3DLayout:get_attribute(name): V3DAttribute | nil
+function V3DFormat:get_attribute(name): V3DAttribute | nil
 ```
 
 #### Parameters
@@ -911,9 +812,9 @@ Name | Type | Description
 # `V3DGeometry`
 
 [`V3DGeometry`](#v3dgeometry) stores the data for shapes and triangles in an optimised
-format determined by its `layout`. Data is stored as a contiguous array of
+format determined by its `format`. Data is stored as a contiguous array of
 unpacked attribute components. [`V3DPipeline`](#v3dpipeline)s are then specifically
-compiled to draw geometry of a specific layout as quickly as possible.
+compiled to draw geometry of a specific format as quickly as possible.
 
 Use [`V3DGeometryBuilder.build`](#v3dgeometrybuilderbuild) to create a geometry instance.
 
@@ -921,7 +822,7 @@ Use [`V3DGeometryBuilder.build`](#v3dgeometrybuilderbuild) to create a geometry 
 
 Name | Type | Description
 -|-|-
-`layout` | [`V3DLayout`](#v3dlayout) | [`V3DLayout`](#v3dlayout) of this geometry, which defines the format data is stored in.
+`format` | [`V3DFormat`](#v3dformat) | [`V3DFormat`](#v3dformat) of this geometry, which defines the format data is stored in.
 `vertices` | `integer`  | Number of vertices contained within this geometry.
 `faces` | `integer`  | Number of faces contained within this geometry.
 `vertex_offset` | `integer`  | Offset of the first vertex data. An offset of `0` would mean the first vertex starts from index `1`.
@@ -950,7 +851,7 @@ This function has no parameters.
 # `V3DGeometryBuilder`
 
 Object used to build [`V3DGeometry`](#v3dgeometry) instances. [`V3DGeometry`](#v3dgeometry) is stored
-in an optimised format which depends on its layout and is an implementation
+in an optimised format which depends on its format and is an implementation
 detail of the library. As a result, we use geometry builders to pass data
 for our geometry with a well-defined interface, and then build that to bake
 it into the optimised format.
@@ -965,7 +866,7 @@ See [`V3DGeometryBuilder.set_data`](#v3dgeometrybuilderset_data), [`V3DGeometryB
 
 Name | Type | Description
 -|-|-
-`layout` | [`V3DLayout`](#v3dlayout) | Layout of this geometry builder, used when building the geometry using [`V3DGeometryBuilder.build`](#v3dgeometrybuilderbuild). Can be changed with [`V3DGeometryBuilder.cast`](#v3dgeometrybuildercast).
+`format` | [`V3DFormat`](#v3dformat) | Format of this geometry builder, used when building the geometry using [`V3DGeometryBuilder.build`](#v3dgeometrybuilderbuild). Can be changed with [`V3DGeometryBuilder.cast`](#v3dgeometrybuildercast).
 
 ## Functions
 
@@ -1056,9 +957,9 @@ Name | Type | Description
 
 ### `V3DGeometryBuilder:insert()`
 
-Copy the data from `other` into this geometry builder. The layout of the
+Copy the data from `other` into this geometry builder. The format of the
 other builder and this must be identical, and only data that is part of the
-layout will be copied.
+format will be copied.
 
 #### Signature
 
@@ -1076,32 +977,32 @@ Name | Type | Description
 
 ### `V3DGeometryBuilder:cast()`
 
-Change the layout of this geometry builder to `layout`. There are no
-requirements on the `layout` provided, and this function can be called as
+Change the format of this geometry builder to `format`. There are no
+requirements on the `format` provided, and this function can be called as
 many times as necessary.
 
-Note, the layout of a geometry builder affects how geometry is constructed
+Note, the format of a geometry builder affects how geometry is constructed
 when using [`V3DGeometryBuilder.build`](#v3dgeometrybuilderbuild), as well as other functions.
 
 #### Signature
 
 ```lua
-function V3DGeometryBuilder:cast(layout): V3DGeometryBuilder
+function V3DGeometryBuilder:cast(format): V3DGeometryBuilder
 ```
 
 #### Parameters
 
 Name | Type | Description
 -|-|-
-`layout` | [`V3DLayout`](#v3dlayout) | Any layout to change to.
+`format` | [`V3DFormat`](#v3dformat) | Any format to change to.
 
 #### Returns [`V3DGeometryBuilder`](#v3dgeometrybuilder)
 
 ### `V3DGeometryBuilder:build()`
 
 Construct a [`V3DGeometry`](#v3dgeometry) instance using the data set in this builder.
-The resultant [`V3DGeometry`](#v3dgeometry) will have the same layout as this builder;
-consider using [`V3DGeometryBuilder.cast`](#v3dgeometrybuildercast) to change layouts if necessary.
+The resultant [`V3DGeometry`](#v3dgeometry) will have the same format as this builder;
+consider using [`V3DGeometryBuilder.cast`](#v3dgeometrybuildercast) to change formats if necessary.
 
 #### Signature
 
@@ -1227,16 +1128,16 @@ Pseudo-class listing the engine-provided uniform values for shaders.
 
 ---
 
-# `V3DPackedFragmentShader`
+# `V3DUnpackedFragmentShader`
 
-## Alias of `fun` (`uniforms` : [`V3DUniforms`](#v3duniforms), ...: `unknown` ): `integer`  | `nil` 
+## Alias of `fun` (...: `unknown` ): `integer`  | `nil` 
 
-Variant of [`V3DFragmentShader`](#v3dfragmentshader) which accepts geometry attributes as an
-unpacked list of parameters.
+Variant of [`V3DFragmentShader`](#v3dfragmentshader) which accepts uniforms and geometry
+attributes as an unpacked list of parameters.
 
 ---
 
-# `V3DUnpackedFragmentShader`
+# `V3DPackedFragmentShader`
 
 ## Alias of `fun` (`uniforms` : [`V3DUniforms`](#v3duniforms), `attr_values` : { [`string` ]: `unknown` `[]` }): `integer`  | `nil` 
 
@@ -1261,6 +1162,45 @@ updated for that pixel.
 certain special values listed under [`V3DUniforms`](#v3duniforms).
 
 See: [`V3DPackedFragmentShader`](#v3dpackedfragmentshader), [`V3DUnpackedFragmentShader`](#v3dunpackedfragmentshader)
+
+---
+
+# `V3DDepthTestOptions`
+
+Missing documentation.
+
+## Fields
+
+Name | Type | Description
+-|-|-
+`layer` | [`V3DLayerName`](#v3dlayername) | Name of the layer containing depth information.
+`test` | `boolean`  \| `nil`  | Whether to depth test fragments. If true, candidate pixels that fail the depth test will be discarded. If false, no depth testing will be run. Defaults to true.
+`store` | `boolean`  \| `nil`  | Whether to write the depth of (drawn) candidate pixels to the layer. Defaults to true.
+
+## Functions
+
+This type has no functions.
+
+---
+
+# `V3DFragmentShaderOptions`
+
+Missing documentation.
+
+## Fields
+
+Name | Type | Description
+-|-|-
+`code` | `string`  | Lua code which will run for every candidate pixel of a polygon. This code is entirely responsible for writing values to framebuffer layers and implementing any custom logic.<br><br>This code is written in-place within the generated pipeline code, and has access to a number of variables.<br><br>Firstly, attribute values are accessible with just their name and component index, for example `uv0`, `uv1`. See the `attributes` field for more details.<br><br>Secondly, uniform values are accessible by prepending `u_` to their name. For example, if I have a uniform named `colour`, I could refer to its value using `u_colour`.<br><br>To write a value to a layer in the framebuffer, use `v3d_write_layer(layer, value)`, for example `v3d_write_layer('colour', u_colour)`, or `v3d_write_layer('colour', sample_some_texture(u_texture, uv0, uv1))`.<br><br>To read a value from a layer in the framebuffer, use `v3d_read_layer(layer)`, for example `local current_colour = v3d_read_layer('colour')`.
+`attributes` | [`V3DAttributeName`](#v3dattributename)`[]` \| `nil`  | Names of the attributes whose values should be accessible within the fragment shader code.<br><br>For vertex attributes, the values will be interpolated (perspective-correct) across the polygon, with the interpolated value accessible under the name of the attribute (e.g. `uv0` will refer to the first component of the interpolated UVs). The exception to this is if the attribute has only 1 component, in which case the `0` is omitted from the end of the name.<br><br>For face attributes, the values will be constant across the polygon and accessible under the name of the attribute, as with vertex attributes.<br><br>Finally, there are "pseudo-attributes" introduced by v3d to access information which is generated during the rasterization process. These attributes are:<br> `v3d_fragment_xy_screen` - 2-component integer pixel coordinates where (0, 0) is the top left of the framebuffer.<br> `v3d_fragment_depth` - 1-component reciprocal of the depth of the fragment, used for depth testing.<br> `v3d_world_position` - 3D number coordinates for where the fragment is in world space (after `model_transform`, before `transform`).<br> `v3d_view_position` - 3D number coordinates for where the fragment is in view space (after both `model_transform` and `transform`, but before perspective divide).
+`attribute_gradients` | [`V3DAttributeName`](#v3dattributename)`[]` \| `nil`  | Missing documentation.
+`can_discard` | `boolean`  \| `nil`  | Whether this fragment shader is capable of discarding pixels, for example due to transparency in a texture. Defaults to `true`.
+`pack_attributes` | `boolean`  \| `nil`  | Whether attributes should be accessible to the fragment shader through a table of values. Defaults to `false`.<br><br>When true, a variable `v3d_attributes` will store attribute values as a map of attribute name to a list of attribute values. For example, to access UVs, you might use `v3d_attributes.uv[1]` and `v3d_attributes.uv[2]`.<br><br>Note, setting this to true does not prevent you from using the unpacked variants of attribute values, for example `uv0` and `uv1`. However, this option does decrease performance slightly.
+`layers` | [`V3DLayerName`](#v3dlayername)`[]` \| `nil`  | Optional list of layer names which may be written to by the fragment shader. In theory, this can slightly improve performance if not all layers are being written to by this fragment shader. Defaults to all layers within the pipeline's layout.
+
+## Functions
+
+This type has no functions.
 
 ---
 
@@ -1321,92 +1261,23 @@ This type has no functions.
 # `V3DPipelineOptions`
 
 Pipeline options describe the settings used to create a pipeline. Most
-fields are optional and have a sensible default. Not using or disabling
-features may lead to a performance gain, for example disabling depth testing
-or not using shaders.
+fields are optional and have a sensible default. Different combinations
+of options will affect the performance of geometry drawn with this
+pipeline.
 
 ## Fields
 
 Name | Type | Description
 -|-|-
-`layout` | [`V3DLayout`](#v3dlayout) | Layout of the [`V3DGeometry`](#v3dgeometry) that this pipeline is compatible with. A pipeline cannot draw geometry of other layouts, and cannot change its layout. This parameter is not optional.
-`attributes` | [`V3DAttributeName`](#v3dattributename)`[]` \| `nil`  | Names of the attributes to interpolate values across polygons being drawn. Only useful when using fragment shaders, and has a slight performance loss when used. Defaults to `nil`.
+`layout` | [`V3DLayout`](#v3dlayout) | Missing documentation.
+`format` | [`V3DFormat`](#v3dformat) | Format of the [`V3DGeometry`](#v3dgeometry) that this pipeline is compatible with. A pipeline cannot draw geometry of other formats, and cannot change its format. This parameter is not optional.
+`uniforms` | `string` `[]` \| `nil`  | Missing documentation.
 `position_attribute` | [`V3DAttributeName`](#v3dattributename) \| `nil`  | Optional attribute to specify which attribute vertex positions are stored in. Must be a numeric, 3 component vertex attribute. Defaults to `'position'`.
-`colour_attribute` | [`V3DAttributeName`](#v3dattributename) \| `nil`  | If specified, this option tells v3d to use the given attribute as a "colour" attribute to draw a fixed colour per polygon. Note: this should not be used with fragment shaders, as it will do nothing.<br><br>Defaults to `nil`, meaning the fragment shader or 'white' is used to draw pixels.
-`pack_attributes` | `boolean`  \| `nil`  | Whether the fragment shader should receive attributes packed in a table. Defaults to `true`.<br><br>When packed, the 2nd parameter to the fragment shader is a table where the attribute name is the key to a list of attribute component values. For example, to access UVs, you might use `attr.uv[1]` and `attr.uv[2]`.<br><br>When unpacked, each component of each attribute is passed as an individual parameter, based on the order the attributes are specified in `attributes`. For example, to access UVs and colour with `attributes = { 'colour', 'uv' }` you would have the parameters `(uniforms, colour1, uv1, uv2)` for your fragment shader.
 `cull_face` | [`V3DCullFace`](#v3dcullface) \| `false`  \| `nil`  | Specify a face to cull (not draw), or false to disable face culling. Defaults to [`v3d.CULL_BACK_FACE`](#v3dcull_back_face). This is a technique to improve performance and should only be changed from the default when doing something weird. For example, to not draw faces facing towards the camera, use `cull_face = v3d.CULL_FRONT_FACE`.
-`depth_store` | `boolean`  \| `nil`  | Whether to write the depth of drawn pixels to the depth buffer. Defaults to true. Slight performance gain if both this and `depth_test` are disabled. Defaults to `true`.
-`depth_test` | `boolean`  \| `nil`  | Whether to test the depth of candidate pixels, and only draw ones that are closer to the camera than what's been drawn already. Slight performance gain if both this and `depth_store` are disabled. Defaults to `true`.
-`fragment_shader` | [`V3DFragmentShader`](#v3dfragmentshader) \| `nil`  | Function to run for every pixel being drawn that determines the colour of the pixel. Note: for the UV values passed to the fragment shader to be correct, you need to enable UV interpolation using the `interpolate_uvs` setting. Slight performance loss when using fragment shaders.
+`depth_test` | [`V3DDepthTestOptions`](#v3ddepthtestoptions) \| `nil`  | Missing documentation.
+`fragment_shader` | [`V3DFragmentShaderOptions`](#v3dfragmentshaderoptions) | Missing documentation.
 `pixel_aspect_ratio` | `number`  \| `nil`  | Aspect ratio of the pixels being drawn. For square pixels, this should be 1. For non-square pixels, like the ComputerCraft non-subpixel characters, this should be their width/height, for example 2/3 for non-subpixel characters. Defaults to `1`.
 `statistics` | [`V3DStatisticsOptions`](#v3dstatisticsoptions) \| `nil`  | Missing documentation.
-
-## Functions
-
-This type has no functions.
-
----
-
-# `V3DCommonPipelineOptions`
-
-Pipeline options describe the settings used to create a pipeline. Most
-fields are optional and have a sensible default. Not using or disabling
-features may lead to a performance gain, for example disabling depth testing
-or not using shaders.
-
-## Fields
-
-Name | Type | Description
--|-|-
-`format` | [`V3DFormat`](#v3dformat) | Missing documentation.
-`layout` | [`V3DLayout`](#v3dlayout) | Layout of the [`V3DGeometry`](#v3dgeometry) that this pipeline is compatible with. A pipeline cannot draw geometry of other layouts, and cannot change its layout. This parameter is not optional.
-`position_attribute` | [`V3DAttributeName`](#v3dattributename) | Optional attribute to specify which attribute vertex positions are stored in. Must be a numeric, 3 component vertex attribute. Defaults to `'position'`.
-`cull_face` | [`V3DCullFace`](#v3dcullface) \| `false`  \| `nil`  | Specify a face to cull (not draw), or false to disable face culling. Defaults to [`v3d.CULL_BACK_FACE`](#v3dcull_back_face). This is a technique to improve performance and should only be changed from the default when doing something weird. For example, to not draw faces facing towards the camera, use `cull_face = v3d.CULL_FRONT_FACE`.
-`depth_attachment` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
-`depth_test` | `boolean`  \| `nil`  | Whether to test the depth of candidate pixels, and only draw ones that are closer to the camera than what's been drawn already. Slight performance gain if both this and `depth_store` are disabled. Defaults to `true`.
-`depth_store` | `boolean`  \| `nil`  | Whether to write the depth of drawn pixels to the depth buffer. Defaults to true. Slight performance gain if both this and `depth_test` are disabled. Defaults to `true`.
-`pixel_aspect_ratio` | `number`  \| `nil`  | Aspect ratio of the pixels being drawn. For square pixels, this should be 1. For non-square pixels, like the ComputerCraft non-subpixel characters, this should be their width/height, for example 2/3 for non-subpixel characters. Defaults to `1`.
-`statistics` | [`V3DStatisticsOptions`](#v3dstatisticsoptions) \| `nil`  | Missing documentation.
-
-## Functions
-
-This type has no functions.
-
----
-
-# `V3DShadedPipelineOptions`
-
-## Extends [`V3DCommonPipelineOptions`](#v3dcommonpipelineoptions)
-
-Missing documentation.
-
-## Fields
-
-Name | Type | Description
--|-|-
-`attachments` | [`V3DAttachmentName`](#v3dattachmentname)`[]` \| `nil`  | Missing documentation.
-`attributes` | [`V3DAttributeName`](#v3dattributename)`[]` \| `nil`  | Names of the attributes to interpolate values across polygons being drawn. Only useful when using fragment shaders, and has a slight performance loss when used. Defaults to `nil`.
-`pack_attributes` | `boolean`  \| `nil`  | Whether the fragment shader should receive attributes packed in a table. Defaults to `true`.<br><br>When packed, the 2nd parameter to the fragment shader is a table where the attribute name is the key to a list of attribute component values. For example, to access UVs, you might use `attr.uv[1]` and `attr.uv[2]`.<br><br>When unpacked, each component of each attribute is passed as an individual parameter, based on the order the attributes are specified in `attributes`. For example, to access UVs and colour with `attributes = { 'colour', 'uv' }` you would have the parameters `(uniforms, colour1, uv1, uv2)` for your fragment shader.<br><br>Note, this attribute corresponds to which of [`V3DPackedFragmentShader`](#v3dpackedfragmentshader) or [`V3DUnpackedFragmentShader`](#v3dunpackedfragmentshader) should be used when creating a pipeline.
-`fragment_shader` | [`V3DFragmentShader`](#v3dfragmentshader) | Function to run for every pixel being drawn that determines the colour of the pixel. Note: for the UV values passed to the fragment shader to be correct, you need to enable UV interpolation using the `interpolate_uvs` setting. Slight performance loss when using fragment shaders.
-
-## Functions
-
-This type has no functions.
-
----
-
-# `V3DFlatPipelineOptions`
-
-## Extends [`V3DCommonPipelineOptions`](#v3dcommonpipelineoptions)
-
-Missing documentation.
-
-## Fields
-
-Name | Type | Description
--|-|-
-`colour_attachment` | [`V3DAttachmentName`](#v3dattachmentname) | Missing documentation.
-`colour_attribute` | [`V3DAttributeName`](#v3dattributename) | If specified, this option tells v3d to use the given attribute as a "colour" attribute to draw a fixed colour per polygon.
 
 ## Functions
 
