@@ -51,7 +51,6 @@ Field | Bytes | Description
 -|-|-
 Width | 2 | How many pixels are in the texture horizontally.
 Height | 2 | How many pixels are in the texture vertically.
-Depth | 2 | How many pixels are in the texture ... depthly.
 Palette size | 2 | How many palette colours are there. 0 indicates no palette.
 
 ## Palette
@@ -90,12 +89,12 @@ Type | Value | Pixel description
 `fixed16` | `10X` | Fixed point number. Fixed scale determined by X.
 `fixed16i` | `11X` | Fixed point ratio. Fixed scale determined by X.
 
-The type determines how the following data is decoded and how many bytes should be consumed. Data for each pixel is laid out flat in ZYX order, meaning an increase of 1 in Z has a larger impact on index than an increase in 1 in X. In other words, successive pixels encode a row of horizontal pixels (X). Successive rows of pixels encode a 2D texture (YX). Successive 2D textures encode a 3D texture (ZYX). Note that, depending on the channel type, rows and textures may not align with byte boundaries and may instead start "in the middle" of a byte. For example, with a width of 3, the 2nd row of a `bool` channel would start on the 4th bit of the first byte.
+The type determines how the following data is decoded and how many bytes should be consumed. Data for each pixel is laid out flat in YX order, meaning an increase of 1 in Y has a larger impact on index than an increase in 1 in X. In other words, successive pixels encode a row of horizontal pixels (X). Successive rows of pixels encode the full texture (YX). Note that, depending on the channel type, rows may not align with byte boundaries and may instead start "in the middle" of a byte. For example, with a width of 3, the 2nd row of a `bool` channel would start on the 4th bit of the first byte.
 
-The number of bytes to consume depends on the size (in bits) of a pixel, multiplied by the width, height, and depth of the image:
+The number of bytes to consume depends on the size (in bits) of a pixel, multiplied by the width and height of the image:
 
 ```
-num_pixels = texture_width * texture_height * texture_size
+num_pixels = texture_width * texture_height
 num_bytes = ceil(num_pixels * bits_per_pixel / 8)
 ```
 
