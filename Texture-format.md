@@ -164,7 +164,7 @@ For each pixel, the appropriate number of bits are decoded as an IEEE754 floatin
 
 For each pixel of a `fixed8*` channel, 8 bits are decoded as an unsigned integer and multiplied by the fixed floating point scale. For each pixel of a `fixed16*` channel, 16 bits are decoded as a two's complement integer and multiplied by the fixed floating point scale.
 
-The fixed floating point scale is derived from X and the channel type. X is interpreted as a 4 bit two's complement signed integer, resulting in a range of [-8 to +7]. Next, we calculate `scale = 2 ^ X`. If the channel type is `fixed8i` or `fixed16i` (ends in 'i') then we set `scale = 1 / ((1 / scale) - 1)`. This means that a `fixed8i` channel with `X=0b1111` will yield a scale of 1/255, allowing us to normalise the [0,255] range of pixel values to [0,1].
+The fixed floating point scale is derived from X and the channel type. X is interpreted as a 4 bit two's complement signed integer, resulting in a range of [-8 to +7]. Next, we calculate `scale = 2 ^ X`. If the channel type is `fixed8i` or `fixed16i` (ends in 'i') then we set `scale = 1 / ((1 / scale) - 1)`. This means that a `fixed8i` channel with `X=0b1000` will yield a scale of 1/255, allowing us to normalise the [0,255] range of pixel values to [0,1].
 
 # Standard channel names
 
