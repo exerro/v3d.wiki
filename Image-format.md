@@ -46,13 +46,13 @@ Compression and encoding are applied in that order, so when loading a texture th
 
 ## Information
 
-The information section describes the image without defining its contents.
+The information section describes the image without defining its contents. The following fields are read in-order.
 
 Field | Bytes | Description
 -|-|-
-Width | 2 | How many pixels are in the image horizontally.
-Height | 2 | How many pixels are in the image vertically.
-Depth | 2 | How many pixels are in the image in the Z axis.
+Width | 2 | How many pixels are in the image horizontally. Big endian.
+Height | 2 | How many pixels are in the image vertically. Big endian.
+Depth | 2 | How many pixels are in the image in the Z axis. Big endian.
 
 ## Format
 
